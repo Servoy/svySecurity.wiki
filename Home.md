@@ -108,7 +108,7 @@ Tokens may be used only once to identify a user. Subsequent calls to consume the
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;db~svy_security~tenants&gt;</code> | 
+| record | <code>JSRecord.&lt;svy_security.tenants&gt;</code> | 
 
 <a name="Tenant+createUser"></a>
 
@@ -330,7 +330,7 @@ Lock will remain in place until it expires or it is removed using unlock()
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;db~svy_security~users&gt;</code> | 
+| record | <code>JSRecord.&lt;svy_security.users&gt;</code> | 
 
 <a name="User+getTenant"></a>
 
@@ -567,7 +567,7 @@ Generates a secure access token to authenticate this user within a window of val
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;db~svy_security~roles&gt;</code> | 
+| record | <code>JSRecord.&lt;svy_security.roles&gt;</code> | 
 
 <a name="Role+getName"></a>
 
@@ -733,7 +733,7 @@ Removes the specified permission from this role
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;db~svy_security~permissions&gt;</code> | 
+| record | <code>JSRecord.&lt;svy_security.permissions&gt;</code> | 
 
 <a name="Permission+getName"></a>
 
@@ -838,7 +838,7 @@ TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;db~svy_security~sessions&gt;</code> | 
+| record | <code>JSRecord.&lt;svy_security.sessions&gt;</code> | 
 
 <a name="Session+getID"></a>
 
