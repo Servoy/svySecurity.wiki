@@ -24,7 +24,7 @@
     </tr>
 <tr>
     <td><a href="#Tenant">Tenant</a></td>
-    <td><p>Tenant account which is used segregate all data. <a href="#User">Users</a> and <a href="#Role">Roles</a> belong to a Tenant.</p>
+    <td><p>Tenant account which is used to segregate all data. <a href="#User">Users</a> and <a href="#Role">Roles</a> belong to a Tenant.</p>
 </td>
     </tr>
 <tr>
@@ -688,7 +688,7 @@ TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 <a name="Tenant"></a>
 
 ## Tenant
-Tenant account which is used segregate all data. [Users](#User) and [Roles](#Role) belong to a Tenant.
+Tenant account which is used to segregate all data. [Users](#User) and [Roles](#Role) belong to a Tenant.
 
 
 
