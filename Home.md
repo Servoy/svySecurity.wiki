@@ -9,7 +9,8 @@
   <tbody>
 <tr>
     <td><a href="#Permission">Permission</a></td>
-    <td></td>
+    <td><p>Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.</p>
+</td>
     </tr>
 <tr>
     <td><a href="#Role">Role</a></td>
@@ -152,6 +153,8 @@ Note: This method does not perform any password checks - for validating user pas
 <a name="Permission"></a>
 
 ## Permission
+Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.
+
 **Kind**: global class  
 **Access**: protected  
 
@@ -268,8 +271,6 @@ Removes this granted permission from the specified role
 <a name="new_Permission_new"></a>
 
 ### new Permission(record)
-Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.
-
 
 | Param | Type |
 | --- | --- |
