@@ -14,46 +14,22 @@
     </tr>
 <tr>
     <td><a href="#Role">Role</a></td>
-    <td></td>
+    <td><p>Security role which can have <a href="#User">user</a> members and granted <a href="#Permission">permissions</a>.</p>
+</td>
     </tr>
 <tr>
     <td><a href="#Session">Session</a></td>
-    <td></td>
+    <td><p>Security application session created by a <a href="#User">User</a> which starts when the user <a href="#login">logs in</a> and ends when the user <a href="#logout">logs out</a>.</p>
+</td>
     </tr>
 <tr>
     <td><a href="#Tenant">Tenant</a></td>
-    <td></td>
+    <td><p>Tenant account which is used segregate all data. <a href="#User">Users</a> and <a href="#Role">Roles</a> belong to a Tenant.</p>
+</td>
     </tr>
 <tr>
     <td><a href="#User">User</a></td>
     <td></td>
-    </tr>
-</tbody>
-</table>
-
-## Members
-
-<table>
-  <thead>
-    <tr>
-      <th>Global</th><th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-<tr>
-    <td><a href="#activeTenantName">activeTenantName</a> : <code>String</code></td>
-    <td><p>Stores the tenant name of the current user. Used internally for relation filters.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#activeUserName">activeUserName</a> : <code>String</code></td>
-    <td><p>Stores the username of the current user. Used internally for relation filters.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#sessionID">sessionID</a> : <code>String</code></td>
-    <td><p>Stores the session ID of the current user. Used internally for relation filters.</p>
-</td>
     </tr>
 </tbody>
 </table>
@@ -134,17 +110,11 @@ They are not initialized until after login.</p>
     </tr>
 <tr>
     <td><a href="#login">login(user)</a> ⇒ <code>Boolean</code></td>
-    <td><p>Logs in the specified user and initializes a new session for it.
-The login request will not be successful if the user account or the parent tenant account is locked 
-and the lock has not expired yet. The login request will not be successful also 
-if no permissions have been granted to the specified user. 
-This method internally calls the standard Servoy security.login. 
-Note: This method does not perform any password checks - for validating user password use: User.checkPassword(password).</p>
-</td>
+    <td></td>
     </tr>
 <tr>
     <td><a href="#logout">logout()</a></td>
-    <td><p>Logs the current user out of the application and closes the active session.</p>
+    <td><p>Logs the current user out of the application</p>
 </td>
     </tr>
 </tbody>
@@ -274,11 +244,12 @@ Removes this granted permission from the specified role
 <a name="Role"></a>
 
 ## Role
+Security role which can have [user](#User) members and granted [permissions](#Permission).
+
 
 
 * [Role](#Role)
     * [.addPermission(permission)](#Role+addPermission) ⇒ [<code>Role</code>](#Role)
-        * [~permissionName](#Role+addPermission..permissionName) : <code>String</code>
     * [.addUser(user)](#Role+addUser) ⇒ [<code>Role</code>](#Role)
     * [.getDisplayName()](#Role+getDisplayName) ⇒ <code>String</code>
     * [.getName()](#Role+getName) ⇒ <code>String</code>
@@ -308,13 +279,6 @@ Any users with this role with inherit the permission
 | Param | Type |
 | --- | --- |
 | permission | [<code>Permission</code>](#Permission) \| <code>String</code> | 
-
-
-* * *
-
-<a name="Role+addPermission..permissionName"></a>
-
-#### addPermission~permissionName : <code>String</code>
 
 
 * * *
@@ -477,6 +441,8 @@ Sets the display name of this role, must be unique in tenant
 <a name="Session"></a>
 
 ## Session
+Security application session created by a [User](#User) which starts when the user [logs in](#login) and ends when the user [logs out](#logout).
+
 
 
 * [Session](#Session)
@@ -626,8 +592,7 @@ Indicates if this session was terminated
 <a name="Session+sendPing"></a>
 
 ### session.sendPing()
-Records a client ping in the database. Internal user only.
-NOTE: This should only be called within this scope.
+Records a client ping in the database. Internal-use only.
 
 
 
@@ -650,6 +615,8 @@ TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 <a name="Tenant"></a>
 
 ## Tenant
+Tenant account which is used segregate all data. [Users](#User) and [Roles](#Role) belong to a Tenant.
+
 
 
 * [Tenant](#Tenant)
@@ -899,10 +866,6 @@ Removes any lock on the tenant account
 <a name="new_Tenant_new"></a>
 
 ### new Tenant(record)
-Represents a tenant defined in the system. 
- 
-NOTE: Use the global [createTenant](#createTenant) method to create new tenants. The protected constructor is used only internally.
-
 
 
 | Param | Type |
@@ -916,6 +879,7 @@ NOTE: Use the global [createTenant](#createTenant) method to create new tenants.
 
 ## User
 
+**Classdoc**: Application user account associated with a [Tenant](#Tenant). Security [Permissions](#Permission) are granted to users through their [Role](#Role) membership.  
 
 * [User](#User)
     * [.addRole(role)](#User+addRole) ⇒ [<code>User</code>](#User)
@@ -1246,13 +1210,6 @@ NOTE: USE WITH CAUTION! There is no undo.
 
 * * *
 
-<a name="deleteTenant..tenantName"></a>
-
-### deleteTenant~tenantName : <code>String</code>
-
-
-* * *
-
 <a name="getActiveSessions"></a>
 
 ## getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
@@ -1319,13 +1276,6 @@ Gets the specified tenant. If no tenant name is specified, the current tenant is
 | --- | --- | --- |
 | [name] | <code>String</code> | The name of the tenant to get. Or null to get the current tenant. |
 
-**Example**  
-```js
-//get the tenant of the current user
-var currentUserTenant = scopes.svySecurity.getTenant();
-//get a specificTenant
-var tenant = scopes.svySecurity.getTenant('tenantNameToGet');
-```
 
 * * *
 
@@ -1363,14 +1313,6 @@ Gets the user by specified username, or null to get the current logged-in user
 <a name="login"></a>
 
 ## login(user) ⇒ <code>Boolean</code>
-Logs in the specified user and initializes a new session for it.
-The login request will not be successful if the user account or the parent tenant account is locked 
-and the lock has not expired yet. The login request will not be successful also 
-if no permissions have been granted to the specified user. 
-This method internally calls the standard Servoy security.login. 
-Note: This method does not perform any password checks - for validating user password use: User.checkPassword(password).
-
-**Returns**: <code>Boolean</code> - Returns true if the login was successful, otherwise false.  
 
 
 | Param | Type |
@@ -1383,34 +1325,7 @@ Note: This method does not perform any password checks - for validating user pas
 <a name="logout"></a>
 
 ## logout()
-Logs the current user out of the application and closes the active session.
-
-
-
-* * *
-
-<a name="activeTenantName"></a>
-
-## activeTenantName : <code>String</code>
-Stores the tenant name of the current user. Used internally for relation filters.
-
-
-
-* * *
-
-<a name="activeUserName"></a>
-
-## activeUserName : <code>String</code>
-Stores the username of the current user. Used internally for relation filters.
-
-
-
-* * *
-
-<a name="sessionID"></a>
-
-## sessionID : <code>String</code>
-Stores the session ID of the current user. Used internally for relation filters.
+Logs the current user out of the application
 
 
 
