@@ -41,15 +41,18 @@
   <tbody>
 <tr>
     <td><a href="#sessionID">sessionID</a> : <code>String</code></td>
-    <td></td>
+    <td><p>Stores the session ID of the current user. Used internally for relation filters.</p>
+</td>
     </tr>
 <tr>
     <td><a href="#activeTenantName">activeTenantName</a> : <code>String</code></td>
-    <td></td>
+    <td><p>Stores the tenant name of the current user. Used internally for relation filters.</p>
+</td>
     </tr>
 <tr>
     <td><a href="#activeUserName">activeUserName</a> : <code>String</code></td>
-    <td></td>
+    <td><p>Stores the username of the current user. Used internally for relation filters.</p>
+</td>
     </tr>
 </tbody>
 </table>
@@ -65,11 +68,17 @@
   <tbody>
 <tr>
     <td><a href="#login">login(user)</a> ⇒ <code>Boolean</code></td>
-    <td></td>
+    <td><p>Logs in the specified user and initializes a new session for it.
+The login request will not be successful if the user account or the parent tenant account is locked 
+and the lock has not expired yet. The login request will not be successful also 
+if no permissions have been granted to the specified user. 
+This method internally calls the standard Servoy security.login. 
+Note: This method does not perform any password checks - for validating user password use: User.checkPassword(password).</p>
+</td>
     </tr>
 <tr>
     <td><a href="#logout">logout()</a></td>
-    <td><p>Logs the current user out of the application</p>
+    <td><p>Logs the current user out of the application and closes the active session.</p>
 </td>
     </tr>
 <tr>
@@ -173,6 +182,10 @@ Tokens may be used only once to identify a user. Subsequent calls to consume the
 <a name="new_Tenant_new"></a>
 
 ### new Tenant(record)
+Represents a tenant defined in the system. 
+ 
+NOTE: Use the global [createTenant](#createTenant) method to create new tenants. The protected constructor is used only internally.
+
 
 | Param | Type |
 | --- | --- |
@@ -434,7 +447,6 @@ Lock will remain in place until it expires or it is removed using unlock()
     * [.checkPassword(password)](#User+checkPassword) ⇒ <code>Boolean</code>
     * [.setPassword(password)](#User+setPassword) ⇒ [<code>User</code>](#User)
     * [.addRole(role)](#User+addRole) ⇒ [<code>User</code>](#User)
-        * [~roleName](#User+addRole..roleName) : <code>String</code>
     * [.removeRole(role)](#User+removeRole) ⇒ [<code>User</code>](#User)
     * [.getRoles()](#User+getRoles) ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
     * [.hasRole(role)](#User+hasRole) ⇒ <code>Boolean</code>
@@ -554,13 +566,6 @@ Grants the specified role to this user
 | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | 
 
-
-* * *
-
-<a name="User+addRole..roleName"></a>
-
-#### addRole~roleName : <code>String</code>
-**Kind**: inner property of [<code>addRole</code>](#User+addRole)  
 
 * * *
 
@@ -1262,7 +1267,7 @@ Indicates if this session was abandoned
 
 ### session.sendPing()
 Records a client ping in the database. Internal user only.
-NOTE: This should only be called within this scope
+NOTE: This should only be called within this scope.
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: protected  
@@ -1272,6 +1277,8 @@ NOTE: This should only be called within this scope
 <a name="sessionID"></a>
 
 ## sessionID : <code>String</code>
+Stores the session ID of the current user. Used internally for relation filters.
+
 **Kind**: global variable  
 **Access**: protected  
 
@@ -1280,6 +1287,8 @@ NOTE: This should only be called within this scope
 <a name="activeTenantName"></a>
 
 ## activeTenantName : <code>String</code>
+Stores the tenant name of the current user. Used internally for relation filters.
+
 **Kind**: global variable  
 **Access**: protected  
 
@@ -1288,6 +1297,8 @@ NOTE: This should only be called within this scope
 <a name="activeUserName"></a>
 
 ## activeUserName : <code>String</code>
+Stores the username of the current user. Used internally for relation filters.
+
 **Kind**: global variable  
 **Access**: protected  
 
@@ -1296,7 +1307,15 @@ NOTE: This should only be called within this scope
 <a name="login"></a>
 
 ## login(user) ⇒ <code>Boolean</code>
+Logs in the specified user and initializes a new session for it.
+The login request will not be successful if the user account or the parent tenant account is locked 
+and the lock has not expired yet. The login request will not be successful also 
+if no permissions have been granted to the specified user. 
+This method internally calls the standard Servoy security.login. 
+Note: This method does not perform any password checks - for validating user password use: User.checkPassword(password).
+
 **Kind**: global function  
+**Returns**: <code>Boolean</code> - Returns true if the login was successful, otherwise false.  
 **Access**: public  
 
 | Param | Type |
@@ -1309,7 +1328,7 @@ NOTE: This should only be called within this scope
 <a name="logout"></a>
 
 ## logout()
-Logs the current user out of the application
+Logs the current user out of the application and closes the active session.
 
 **Kind**: global function  
 **Access**: public  
