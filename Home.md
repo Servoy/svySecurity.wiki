@@ -111,7 +111,12 @@ They are not initialized until after login.</p>
     </tr>
 <tr>
     <td><a href="#login">login(user)</a> ⇒ <code>Boolean</code></td>
-    <td></td>
+    <td><p>Logs in the specified user and initializes a new <a href="#Session">Session</a> for it.
+The login request will not be successful if the user account or the parent <a href="#User+getTenant">tenant</a> account <a href="#User+isLocked">is locked</a> and the lock has not <a href="#User+getLockExpiration">expired</a> yet.
+The login request will not be successful also if no <a href="#User+getPermissions">permissions</a> have been granted to the specified user.
+This method internally calls the standard Servoy security.login(). 
+NOTE: This method does not perform any password checks - for validation of user password use {@link User#checkPassword)</p>
+</td>
     </tr>
 <tr>
     <td><a href="#logout">logout()</a></td>
@@ -1315,11 +1320,18 @@ Gets the user by specified username, or null to get the current logged-in user
 <a name="login"></a>
 
 ## login(user) ⇒ <code>Boolean</code>
+Logs in the specified user and initializes a new [Session](#Session) for it.
+The login request will not be successful if the user account or the parent [tenant](#User+getTenant) account [is locked](#User+isLocked) and the lock has not [expired](#User+getLockExpiration) yet.
+The login request will not be successful also if no [permissions](#User+getPermissions) have been granted to the specified user.
+This method internally calls the standard Servoy security.login(). 
+NOTE: This method does not perform any password checks - for validation of user password use {@link User#checkPassword)
+
+**Returns**: <code>Boolean</code> - Returns true if the login was successful and a user [Session](#Session) was created, otherwise false.  
 
 
-| Param | Type |
-| --- | --- |
-| user | [<code>User</code>](#User) | 
+| Param | Type | Description |
+| --- | --- | --- |
+| user | [<code>User</code>](#User) | The user to log in. |
 
 
 * * *
