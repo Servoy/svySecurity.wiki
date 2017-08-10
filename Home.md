@@ -268,6 +268,8 @@ Removes this granted permission from the specified role
 <a name="new_Permission_new"></a>
 
 ### new Permission(record)
+Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.
+
 
 | Param | Type |
 | --- | --- |
