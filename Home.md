@@ -1,79 +1,144 @@
 ## Classes
 
-<dl>
-<dt><a href="#Tenant">Tenant</a></dt>
-<dd></dd>
-<dt><a href="#User">User</a></dt>
-<dd></dd>
-<dt><a href="#Role">Role</a></dt>
-<dd></dd>
-<dt><a href="#Permission">Permission</a></dt>
-<dd></dd>
-<dt><a href="#Session">Session</a></dt>
-<dd></dd>
-</dl>
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="#Tenant">Tenant</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#User">User</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#Role">Role</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#Permission">Permission</a></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#Session">Session</a></td>
+    <td></td>
+    </tr>
+</tbody>
+</table>
 
 ## Members
 
-<dl>
-<dt><a href="#sessionID">sessionID</a> : <code>String</code></dt>
-<dd></dd>
-<dt><a href="#activeTenantName">activeTenantName</a> : <code>String</code></dt>
-<dd></dd>
-<dt><a href="#activeUserName">activeUserName</a> : <code>String</code></dt>
-<dd></dd>
-</dl>
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="#sessionID">sessionID</a> : <code>String</code></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#activeTenantName">activeTenantName</a> : <code>String</code></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#activeUserName">activeUserName</a> : <code>String</code></td>
+    <td></td>
+    </tr>
+</tbody>
+</table>
 
 ## Functions
 
-<dl>
-<dt><a href="#login">login(user)</a> ⇒ <code>Boolean</code></dt>
-<dd></dd>
-<dt><a href="#logout">logout()</a></dt>
-<dd><p>Logs the current user out of the application</p>
-</dd>
-<dt><a href="#createTenant">createTenant(name)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
-<dd><p>Creates and returns new tenant with the specified name.
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="#login">login(user)</a> ⇒ <code>Boolean</code></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#logout">logout()</a></td>
+    <td><p>Logs the current user out of the application</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#createTenant">createTenant(name)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></td>
+    <td><p>Creates and returns new tenant with the specified name.
 Tenants names must be unique in the system.</p>
-</dd>
-<dt><a href="#getTenants">getTenants()</a> ⇒ <code><a href="#Tenant">Array.&lt;Tenant&gt;</a></code></dt>
-<dd><p>Get all the tenants in the system</p>
-</dd>
-<dt><a href="#getTenant">getTenant([name])</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
-<dd><p>Gets the specified tenant. If no tenant name is specified, the current tenant is returned</p>
-</dd>
-<dt><a href="#deleteTenant">deleteTenant(tenant)</a> ⇒ <code>Boolean</code></dt>
-<dd><p>Immediately and permanently deletes the specified tenant and all supporting records, including all users and roles
+</td>
+    </tr>
+<tr>
+    <td><a href="#getTenants">getTenants()</a> ⇒ <code><a href="#Tenant">Array.&lt;Tenant&gt;</a></code></td>
+    <td><p>Get all the tenants in the system</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#getTenant">getTenant([name])</a> ⇒ <code><a href="#Tenant">Tenant</a></code></td>
+    <td><p>Gets the specified tenant. If no tenant name is specified, the current tenant is returned</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#deleteTenant">deleteTenant(tenant)</a> ⇒ <code>Boolean</code></td>
+    <td><p>Immediately and permanently deletes the specified tenant and all supporting records, including all users and roles
 Tenant will not be deleted if it has users w/ active sessions
 NOTE: USE WITH CAUTION! There is no undo.</p>
-</dd>
-<dt><a href="#getUser">getUser([userName], [tenantName])</a> ⇒ <code><a href="#User">User</a></code></dt>
-<dd><p>Gets the user by specified username, or null to get the current logged-in user</p>
-</dd>
-<dt><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></dt>
-<dd></dd>
-<dt><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">Array.&lt;Permission&gt;</a></code></dt>
-<dd><p>Gets all of the permissions in this application</p>
-</dd>
-<dt><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></dt>
-<dd><p>Gets a permission by unique display name</p>
-</dd>
-<dt><a href="#getSession">getSession()</a> ⇒ <code><a href="#Session">Session</a></code></dt>
-<dd><p>Gets the current session, null if no session initialized
+</td>
+    </tr>
+<tr>
+    <td><a href="#getUser">getUser([userName], [tenantName])</a> ⇒ <code><a href="#User">User</a></code></td>
+    <td><p>Gets the user by specified username, or null to get the current logged-in user</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></td>
+    <td></td>
+    </tr>
+<tr>
+    <td><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">Array.&lt;Permission&gt;</a></code></td>
+    <td><p>Gets all of the permissions in this application</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></td>
+    <td><p>Gets a permission by unique display name</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#getSession">getSession()</a> ⇒ <code><a href="#Session">Session</a></code></td>
+    <td><p>Gets the current session, null if no session initialized
 NOTE: Sessions represent authenticated user sessions
 They are not initialized until after login.</p>
-</dd>
-<dt><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></dt>
-<dd><p>Gets all the active sessions for this system.</p>
-</dd>
-<dt><a href="#getSessionCount">getSessionCount()</a> ⇒ <code>Number</code></dt>
-<dd><p>Gets the number of unique logins this system has from any location at any time</p>
-</dd>
-<dt><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></dt>
-<dd><p>Consumes a secure-access token and returns a user if a valid match was found
+</td>
+    </tr>
+<tr>
+    <td><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></td>
+    <td><p>Gets all the active sessions for this system.</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#getSessionCount">getSessionCount()</a> ⇒ <code>Number</code></td>
+    <td><p>Gets the number of unique logins this system has from any location at any time</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></td>
+    <td><p>Consumes a secure-access token and returns a user if a valid match was found
 Tokens may be used only once to identify a user. Subsequent calls to consume the same token will fail.</p>
-</dd>
-</dl>
+</td>
+    </tr>
+</tbody>
+</table>
 
 <a name="Tenant"></a>
 
@@ -102,6 +167,9 @@ Tokens may be used only once to identify a user. Subsequent calls to consume the
     * [.getLockReason()](#Tenant+getLockReason) ⇒ <code>String</code>
     * [.getLockExpiration()](#Tenant+getLockExpiration) ⇒ <code>Date</code>
 
+
+* * *
+
 <a name="new_Tenant_new"></a>
 
 ### new Tenant(record)
@@ -109,6 +177,9 @@ Tokens may be used only once to identify a user. Subsequent calls to consume the
 | Param | Type |
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.tenants&gt;</code> | 
+
+
+* * *
 
 <a name="Tenant+createUser"></a>
 
@@ -128,6 +199,9 @@ Creates a user with the specified user name
 | userName | <code>String</code> | Must be unique in system |
 | [password] | <code>String</code> | Create user with password |
 
+
+* * *
+
 <a name="Tenant+getUsers"></a>
 
 ### tenant.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
@@ -135,6 +209,9 @@ Gets all the users for this tenant
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+getUser"></a>
 
 ### tenant.getUser(userName) ⇒ [<code>User</code>](#User)
@@ -147,6 +224,9 @@ Gets the named user in this tenant
 | Param | Type | Description |
 | --- | --- | --- |
 | userName | <code>String</code> | The unique name of the user |
+
+
+* * *
 
 <a name="Tenant+deleteUser"></a>
 
@@ -161,6 +241,9 @@ User will not be deleted if it has active sessions
 | Param | Type |
 | --- | --- |
 | user | [<code>User</code>](#User) \| <code>String</code> | 
+
+
+* * *
 
 <a name="Tenant+createRole"></a>
 
@@ -178,6 +261,9 @@ Creates a role in this tenant with the specified name
 | --- | --- | --- |
 | name | <code>String</code> | The name of the role. Must be unique in tenant |
 
+
+* * *
+
 <a name="Tenant+getRole"></a>
 
 ### tenant.getRole(name) ⇒ [<code>Role</code>](#Role)
@@ -191,6 +277,9 @@ Gets a role by name unique to this tenant
 | --- | --- | --- |
 | name | <code>String</code> | the role name |
 
+
+* * *
+
 <a name="Tenant+getRoles"></a>
 
 ### tenant.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
@@ -198,6 +287,9 @@ Gets the roles for this tenant
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+deleteRole"></a>
 
 ### tenant.deleteRole(role) ⇒ [<code>Tenant</code>](#Tenant)
@@ -211,6 +303,9 @@ Users with active sessions will be affected, but design-time security (CRUD, UI)
 | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | 
 
+
+* * *
+
 <a name="Tenant+getName"></a>
 
 ### tenant.getName() ⇒ <code>String</code>
@@ -218,11 +313,17 @@ Gets the name of this tenant which is unique in system
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+getDisplayName"></a>
 
 ### tenant.getDisplayName() ⇒ <code>String</code>
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+setDisplayName"></a>
 
 ### tenant.setDisplayName(displayName) ⇒ [<code>Tenant</code>](#Tenant)
@@ -233,6 +334,9 @@ Gets the name of this tenant which is unique in system
 | --- | --- |
 | displayName | <code>String</code> | 
 
+
+* * *
+
 <a name="Tenant+getActiveSessions"></a>
 
 ### tenant.getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
@@ -242,6 +346,9 @@ NOTE: Any unterminated sessions are deemed to be active when they not been idle 
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+getSessionCount"></a>
 
 ### tenant.getSessionCount() ⇒ <code>Number</code>
@@ -249,6 +356,9 @@ Gets the number of unique logins this tenant has from any location at any time
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+lock"></a>
 
 ### tenant.lock([reason], [duration]) ⇒ [<code>Tenant</code>](#Tenant)
@@ -265,6 +375,9 @@ Users with active sessions will be unaffected until subsequent login attempts
 | [reason] | <code>String</code> | The reason for the lock |
 | [duration] | <code>Number</code> | The duration of the lock. If no duration specified, the lock will remain until unlock() is called |
 
+
+* * *
+
 <a name="Tenant+unlock"></a>
 
 ### tenant.unlock() ⇒ [<code>Tenant</code>](#Tenant)
@@ -272,6 +385,9 @@ Removes any lock on the tenant account
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+isLocked"></a>
 
 ### tenant.isLocked() ⇒ <code>Boolean</code>
@@ -279,6 +395,9 @@ Indicates if a tenant account is locked
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+getLockReason"></a>
 
 ### tenant.getLockReason() ⇒ <code>String</code>
@@ -286,6 +405,9 @@ Indicates the reason for the lock.
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="Tenant+getLockExpiration"></a>
 
 ### tenant.getLockExpiration() ⇒ <code>Date</code>
@@ -294,6 +416,9 @@ Lock will remain in place until it expires or it is removed using unlock()
 
 **Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Access**: public  
+
+* * *
+
 <a name="User"></a>
 
 ## User
@@ -324,6 +449,9 @@ Lock will remain in place until it expires or it is removed using unlock()
     * [.getLockExpiration()](#User+getLockExpiration) ⇒ <code>Date</code>
     * [.generateAccessToken([duration])](#User+generateAccessToken) ⇒ <code>String</code>
 
+
+* * *
+
 <a name="new_User_new"></a>
 
 ### new User(record)
@@ -332,6 +460,9 @@ Lock will remain in place until it expires or it is removed using unlock()
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.users&gt;</code> | 
 
+
+* * *
+
 <a name="User+getTenant"></a>
 
 ### user.getTenant() ⇒ [<code>Tenant</code>](#Tenant)
@@ -339,6 +470,9 @@ Returns the tenant that owns this user
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+getUserName"></a>
 
 ### user.getUserName() ⇒ <code>String</code>
@@ -346,6 +480,9 @@ Gets this username
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+getDisplayName"></a>
 
 ### user.getDisplayName() ⇒ <code>String</code>
@@ -353,6 +490,9 @@ Gets the display name for this user, i.e. "Jane Doe"
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+setDisplayName"></a>
 
 ### user.setDisplayName(displayName) ⇒ [<code>User</code>](#User)
@@ -366,6 +506,9 @@ Sets the display name of this user
 | --- | --- |
 | displayName | <code>String</code> | 
 
+
+* * *
+
 <a name="User+checkPassword"></a>
 
 ### user.checkPassword(password) ⇒ <code>Boolean</code>
@@ -377,6 +520,9 @@ Checks if the specified password matches this user's hashed password
 | Param | Type |
 | --- | --- |
 | password | <code>String</code> | 
+
+
+* * *
 
 <a name="User+setPassword"></a>
 
@@ -392,6 +538,9 @@ Specified plain-text password will be hashed and cannot be returned.
 | --- | --- | --- |
 | password | <code>String</code> | The plain-text password. |
 
+
+* * *
+
 <a name="User+addRole"></a>
 
 ### user.addRole(role) ⇒ [<code>User</code>](#User)
@@ -405,10 +554,16 @@ Grants the specified role to this user
 | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | 
 
+
+* * *
+
 <a name="User+addRole..roleName"></a>
 
 #### addRole~roleName : <code>String</code>
 **Kind**: inner property of [<code>addRole</code>](#User+addRole)  
+
+* * *
+
 <a name="User+removeRole"></a>
 
 ### user.removeRole(role) ⇒ [<code>User</code>](#User)
@@ -422,6 +577,9 @@ Removes the specified role from this user
 | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | 
 
+
+* * *
+
 <a name="User+getRoles"></a>
 
 ### user.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
@@ -429,6 +587,9 @@ Gets all the roles that are granted to this user
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+hasRole"></a>
 
 ### user.hasRole(role) ⇒ <code>Boolean</code>
@@ -441,6 +602,9 @@ Checks if this user is granted the specified role
 | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | 
 
+
+* * *
+
 <a name="User+getPermissions"></a>
 
 ### user.getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
@@ -449,6 +613,9 @@ Result will exclude duplicates
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+hasPermission"></a>
 
 ### user.hasPermission(permission) ⇒ <code>Boolean</code>
@@ -461,6 +628,9 @@ Checks if the this user is granted the specified permission via their roles
 | --- | --- |
 | permission | [<code>Permission</code>](#Permission) \| <code>String</code> | 
 
+
+* * *
+
 <a name="User+getSessionCount"></a>
 
 ### user.getSessionCount() ⇒ <code>Number</code>
@@ -468,6 +638,9 @@ Gets the number of unique logins this user has from any location at any time
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+getActiveSessions"></a>
 
 ### user.getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
@@ -477,6 +650,9 @@ NOTE: Any unterminated sessions are deemed to be active when they not been idle 
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+lock"></a>
 
 ### user.lock([reason], [duration]) ⇒ [<code>User</code>](#User)
@@ -493,6 +669,9 @@ Users with active sessions will be unaffected until subsequent login attempts
 | [reason] | <code>String</code> | The reason. Can be a system code, i18n message or plain text |
 | [duration] | <code>Number</code> | The duration of the lock in milliseconds. If no duration supplied, locks will persist until unlock() is called. |
 
+
+* * *
+
 <a name="User+unlock"></a>
 
 ### user.unlock() ⇒ [<code>User</code>](#User)
@@ -501,6 +680,9 @@ Removes any lock on the user account
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
 **See**: User.lock  
+
+* * *
+
 <a name="User+isLocked"></a>
 
 ### user.isLocked() ⇒ <code>Boolean</code>
@@ -509,6 +691,9 @@ Indicates if this user's account is locked
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
 **See**: User.lock  
+
+* * *
+
 <a name="User+getLockReason"></a>
 
 ### user.getLockReason() ⇒ <code>String</code>
@@ -517,6 +702,9 @@ Indicates the reason indicated for lock.
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
 **See**: User.lock  
+
+* * *
+
 <a name="User+getLockExpiration"></a>
 
 ### user.getLockExpiration() ⇒ <code>Date</code>
@@ -525,6 +713,9 @@ If no expiration is specified, locks will persist until unlock() is called.
 
 **Kind**: instance method of [<code>User</code>](#User)  
 **Access**: public  
+
+* * *
+
 <a name="User+generateAccessToken"></a>
 
 ### user.generateAccessToken([duration]) ⇒ <code>String</code>
@@ -536,6 +727,9 @@ Generates a secure access token to authenticate this user within a window of val
 | Param | Type | Description |
 | --- | --- | --- |
 | [duration] | <code>Number</code> | The duration of validity in milliseconds. Default is 30 minutes in future |
+
+
+* * *
 
 <a name="Role"></a>
 
@@ -561,6 +755,9 @@ Generates a secure access token to authenticate this user within a window of val
     * [.hasPermission(permission)](#Role+hasPermission) ⇒ <code>Boolean</code>
     * [.removePermission(permission)](#Role+removePermission) ⇒ [<code>Role</code>](#Role)
 
+
+* * *
+
 <a name="new_Role_new"></a>
 
 ### new Role(record)
@@ -569,6 +766,9 @@ Generates a secure access token to authenticate this user within a window of val
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.roles&gt;</code> | 
 
+
+* * *
+
 <a name="Role+getName"></a>
 
 ### role.getName() ⇒ <code>String</code>
@@ -576,6 +776,9 @@ Gets the unique display name of this role
 
 **Kind**: instance method of [<code>Role</code>](#Role)  
 **Access**: public  
+
+* * *
+
 <a name="Role+setName"></a>
 
 ### role.setName(name) ⇒ [<code>Role</code>](#Role)
@@ -589,11 +792,17 @@ Sets the display name of this role, must be unique in tenant
 | --- | --- |
 | name | <code>String</code> | 
 
+
+* * *
+
 <a name="Role+getDisplayName"></a>
 
 ### role.getDisplayName() ⇒ <code>String</code>
 **Kind**: instance method of [<code>Role</code>](#Role)  
 **Access**: public  
+
+* * *
+
 <a name="Role+setDisplayName"></a>
 
 ### role.setDisplayName(displayName) ⇒ [<code>Role</code>](#Role)
@@ -604,6 +813,9 @@ Sets the display name of this role, must be unique in tenant
 | --- | --- |
 | displayName | <code>String</code> | 
 
+
+* * *
+
 <a name="Role+getTenant"></a>
 
 ### role.getTenant() ⇒ [<code>Tenant</code>](#Tenant)
@@ -611,6 +823,9 @@ Gets the tenant owning this role
 
 **Kind**: instance method of [<code>Role</code>](#Role)  
 **Access**: public  
+
+* * *
+
 <a name="Role+addUser"></a>
 
 ### role.addUser(user) ⇒ [<code>Role</code>](#Role)
@@ -624,10 +839,16 @@ Grants this role to the specified user
 | --- | --- |
 | user | [<code>User</code>](#User) | 
 
+
+* * *
+
 <a name="Role+addUser..userName"></a>
 
 #### addUser~userName : <code>String</code>
 **Kind**: inner property of [<code>addUser</code>](#Role+addUser)  
+
+* * *
+
 <a name="Role+getUsers"></a>
 
 ### role.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
@@ -635,6 +856,9 @@ Gets all the users to which this role is granted
 
 **Kind**: instance method of [<code>Role</code>](#Role)  
 **Access**: public  
+
+* * *
+
 <a name="Role+hasUser"></a>
 
 ### role.hasUser(user) ⇒ <code>Boolean</code>
@@ -646,6 +870,9 @@ Checks if this role is granted to the specified user
 | Param | Type |
 | --- | --- |
 | user | [<code>User</code>](#User) \| <code>String</code> | 
+
+
+* * *
 
 <a name="Role+removeUser"></a>
 
@@ -659,6 +886,9 @@ Removes this granted role from the specified user
 | Param | Type |
 | --- | --- |
 | user | [<code>User</code>](#User) \| <code>String</code> | 
+
+
+* * *
 
 <a name="Role+addPermission"></a>
 
@@ -674,10 +904,16 @@ Any users with this role with inherit the permission
 | --- | --- |
 | permission | [<code>Permission</code>](#Permission) \| <code>String</code> | 
 
+
+* * *
+
 <a name="Role+addPermission..permissionName"></a>
 
 #### addPermission~permissionName : <code>String</code>
 **Kind**: inner property of [<code>addPermission</code>](#Role+addPermission)  
+
+* * *
+
 <a name="Role+getPermissions"></a>
 
 ### role.getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
@@ -685,6 +921,9 @@ Gets all the permissions granted to this role
 
 **Kind**: instance method of [<code>Role</code>](#Role)  
 **Access**: public  
+
+* * *
+
 <a name="Role+hasPermission"></a>
 
 ### role.hasPermission(permission) ⇒ <code>Boolean</code>
@@ -696,6 +935,9 @@ Checks if this role is granted the specified permission
 | Param | Type |
 | --- | --- |
 | permission | [<code>Permission</code>](#Permission) \| <code>String</code> | 
+
+
+* * *
 
 <a name="Role+removePermission"></a>
 
@@ -709,6 +951,9 @@ Removes the specified permission from this role
 | Param | Type |
 | --- | --- |
 | permission | [<code>Permission</code>](#Permission) \| <code>String</code> | 
+
+
+* * *
 
 <a name="Permission"></a>
 
@@ -727,6 +972,9 @@ Removes the specified permission from this role
     * [.removeRole(role)](#Permission+removeRole) ⇒ [<code>Permission</code>](#Permission)
     * [.getUsers()](#Permission+getUsers) ⇒ [<code>Array.&lt;User&gt;</code>](#User)
 
+
+* * *
+
 <a name="new_Permission_new"></a>
 
 ### new Permission(record)
@@ -735,6 +983,9 @@ Removes the specified permission from this role
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.permissions&gt;</code> | 
 
+
+* * *
+
 <a name="Permission+getName"></a>
 
 ### permission.getName() ⇒ <code>String</code>
@@ -742,11 +993,17 @@ Gets the display name of this permission
 
 **Kind**: instance method of [<code>Permission</code>](#Permission)  
 **Access**: public  
+
+* * *
+
 <a name="Permission+getDisplayName"></a>
 
 ### permission.getDisplayName() ⇒ <code>String</code>
 **Kind**: instance method of [<code>Permission</code>](#Permission)  
 **Access**: public  
+
+* * *
+
 <a name="Permission+setDisplayName"></a>
 
 ### permission.setDisplayName([displayName]) ⇒ [<code>Permission</code>](#Permission)
@@ -756,6 +1013,9 @@ Gets the display name of this permission
 | Param | Type |
 | --- | --- |
 | [displayName] | <code>String</code> | 
+
+
+* * *
 
 <a name="Permission+addRole"></a>
 
@@ -770,6 +1030,9 @@ Grants this permission to a new role
 | --- | --- | --- |
 | role | [<code>Role</code>](#Role) | The role to add |
 
+
+* * *
+
 <a name="Permission+getRoles"></a>
 
 ### permission.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
@@ -777,6 +1040,9 @@ Gets all the roles to which this permission is granted
 
 **Kind**: instance method of [<code>Permission</code>](#Permission)  
 **Access**: public  
+
+* * *
+
 <a name="Permission+hasRole"></a>
 
 ### permission.hasRole(role) ⇒ <code>Boolean</code>
@@ -788,6 +1054,9 @@ Checks if this permission has the specified role
 | Param | Type |
 | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | 
+
+
+* * *
 
 <a name="Permission+removeRole"></a>
 
@@ -802,11 +1071,17 @@ Removes this granted permission from the specified role
 | --- | --- | --- |
 | role | [<code>Role</code>](#Role) \| <code>String</code> | The role to remove |
 
+
+* * *
+
 <a name="Permission+getUsers"></a>
 
 ### permission.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
 **Kind**: instance method of [<code>Permission</code>](#Permission)  
 **Access**: public  
+
+* * *
+
 <a name="Session"></a>
 
 ## Session
@@ -830,6 +1105,9 @@ Removes this granted permission from the specified role
     * [.isAbandoned()](#Session+isAbandoned) ⇒ <code>Boolean</code>
     * [.sendPing()](#Session+sendPing)
 
+
+* * *
+
 <a name="new_Session_new"></a>
 
 ### new Session(record)
@@ -840,6 +1118,9 @@ TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.sessions&gt;</code> | 
 
+
+* * *
+
 <a name="Session+getID"></a>
 
 ### session.getID() ⇒ <code>String</code>
@@ -847,6 +1128,9 @@ Gets the internal ID of this session
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+getUser"></a>
 
 ### session.getUser() ⇒ [<code>User</code>](#User)
@@ -856,12 +1140,18 @@ Returns null if the user has been deleted. Instead use getUserName
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
 **See**: Session.getUserName  
+
+* * *
+
 <a name="Session+getUserName"></a>
 
 ### session.getUserName() ⇒ <code>String</code>
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>String</code> - The user name at the time of login  
 **Access**: public  
+
+* * *
+
 <a name="Session+getTenant"></a>
 
 ### session.getTenant() ⇒ [<code>Tenant</code>](#Tenant)
@@ -870,12 +1160,18 @@ Returns null if the tenant has been deleted. Instead use getTenantName
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+getTenantName"></a>
 
 ### session.getTenantName() ⇒ <code>String</code>
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>String</code> - The tenant name at the time of login  
 **Access**: public  
+
+* * *
+
 <a name="Session+getStart"></a>
 
 ### session.getStart() ⇒ <code>Date</code>
@@ -883,6 +1179,9 @@ Gets the start datetime for this session
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+getEnd"></a>
 
 ### session.getEnd() ⇒ <code>Date</code>
@@ -891,6 +1190,9 @@ NOTE: If a session is not properly terminated, one can compare the last clien pi
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+getLastActivity"></a>
 
 ### session.getLastActivity() ⇒ <code>Date</code>
@@ -899,6 +1201,9 @@ NOTE: If a session is not properly terminated, one can compare the last client p
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+getIPAddress"></a>
 
 ### session.getIPAddress() ⇒ <code>String</code>
@@ -906,6 +1211,9 @@ Gets the client IP address of the session
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+getUserAgentString"></a>
 
 ### session.getUserAgentString() ⇒ <code>String</code>
@@ -914,6 +1222,9 @@ The string will be null if the session was not browser-based
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: public  
+
+* * *
+
 <a name="Session+isActive"></a>
 
 ### session.isActive() ⇒ <code>Boolean</code>
@@ -922,6 +1233,9 @@ Indicates if this sesssion is still active
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>Boolean</code> - True if the session has not terminated and has not been inactive for longer than the timeout period  
 **Access**: public  
+
+* * *
+
 <a name="Session+isTerminated"></a>
 
 ### session.isTerminated() ⇒ <code>Boolean</code>
@@ -930,6 +1244,9 @@ Indicates if this session was terminated
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>Boolean</code> - True when session was terminated normally or by timeout from inactivity  
 **Access**: public  
+
+* * *
+
 <a name="Session+isAbandoned"></a>
 
 ### session.isAbandoned() ⇒ <code>Boolean</code>
@@ -938,6 +1255,9 @@ Indicates if this session was abandoned
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>Boolean</code> - True if this session was not terminated normally, but has timed out  
 **Access**: public  
+
+* * *
+
 <a name="Session+sendPing"></a>
 
 ### session.sendPing()
@@ -946,21 +1266,33 @@ NOTE: This should only be called within this scope
 
 **Kind**: instance method of [<code>Session</code>](#Session)  
 **Access**: protected  
+
+* * *
+
 <a name="sessionID"></a>
 
 ## sessionID : <code>String</code>
 **Kind**: global variable  
 **Access**: protected  
+
+* * *
+
 <a name="activeTenantName"></a>
 
 ## activeTenantName : <code>String</code>
 **Kind**: global variable  
 **Access**: protected  
+
+* * *
+
 <a name="activeUserName"></a>
 
 ## activeUserName : <code>String</code>
 **Kind**: global variable  
 **Access**: protected  
+
+* * *
+
 <a name="login"></a>
 
 ## login(user) ⇒ <code>Boolean</code>
@@ -971,6 +1303,9 @@ NOTE: This should only be called within this scope
 | --- | --- |
 | user | [<code>User</code>](#User) | 
 
+
+* * *
+
 <a name="logout"></a>
 
 ## logout()
@@ -978,6 +1313,9 @@ Logs the current user out of the application
 
 **Kind**: global function  
 **Access**: public  
+
+* * *
+
 <a name="createTenant"></a>
 
 ## createTenant(name) ⇒ [<code>Tenant</code>](#Tenant)
@@ -992,6 +1330,9 @@ Tenants names must be unique in the system.
 | --- | --- | --- |
 | name | <code>String</code> | The name of the tenant. Must be unique. |
 
+
+* * *
+
 <a name="getTenants"></a>
 
 ## getTenants() ⇒ [<code>Array.&lt;Tenant&gt;</code>](#Tenant)
@@ -999,6 +1340,9 @@ Get all the tenants in the system
 
 **Kind**: global function  
 **Access**: public  
+
+* * *
+
 <a name="getTenant"></a>
 
 ## getTenant([name]) ⇒ [<code>Tenant</code>](#Tenant)
@@ -1011,6 +1355,9 @@ Gets the specified tenant. If no tenant name is specified, the current tenant is
 | Param | Type | Description |
 | --- | --- | --- |
 | [name] | <code>String</code> | The name of the tenant to get. Or null to get the current tenant. |
+
+
+* * *
 
 <a name="deleteTenant"></a>
 
@@ -1027,10 +1374,16 @@ NOTE: USE WITH CAUTION! There is no undo.
 | --- | --- | --- |
 | tenant | [<code>Tenant</code>](#Tenant) \| <code>String</code> | The tenant object or name of tenant |
 
+
+* * *
+
 <a name="deleteTenant..tenantName"></a>
 
 ### deleteTenant~tenantName : <code>String</code>
 **Kind**: inner property of [<code>deleteTenant</code>](#deleteTenant)  
+
+* * *
+
 <a name="getUser"></a>
 
 ## getUser([userName], [tenantName]) ⇒ [<code>User</code>](#User)
@@ -1044,11 +1397,17 @@ Gets the user by specified username, or null to get the current logged-in user
 | [userName] | <code>String</code> | The username, can be null to get the current user |
 | [tenantName] | <code>String</code> | The name of the tenant, can be null if username is also null when getting the current user |
 
+
+* * *
+
 <a name="getUsers"></a>
 
 ## getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
 **Kind**: global function  
 **Access**: public  
+
+* * *
+
 <a name="getPermissions"></a>
 
 ## getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
@@ -1056,6 +1415,9 @@ Gets all of the permissions in this application
 
 **Kind**: global function  
 **Access**: public  
+
+* * *
+
 <a name="getPermission"></a>
 
 ## getPermission(name) ⇒ [<code>Permission</code>](#Permission)
@@ -1069,6 +1431,9 @@ Gets a permission by unique display name
 | --- | --- | --- |
 | name | <code>String</code> | The display name of the permission |
 
+
+* * *
+
 <a name="getSession"></a>
 
 ## getSession() ⇒ [<code>Session</code>](#Session)
@@ -1079,6 +1444,9 @@ They are not initialized until after login.
 **Kind**: global function  
 **Access**: public  
 **See**: login();  
+
+* * *
+
 <a name="getActiveSessions"></a>
 
 ## getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
@@ -1086,6 +1454,9 @@ Gets all the active sessions for this system.
 
 **Kind**: global function  
 **Access**: public  
+
+* * *
+
 <a name="getSessionCount"></a>
 
 ## getSessionCount() ⇒ <code>Number</code>
@@ -1093,6 +1464,9 @@ Gets the number of unique logins this system has from any location at any time
 
 **Kind**: global function  
 **Access**: public  
+
+* * *
+
 <a name="consumeAccessToken"></a>
 
 ## consumeAccessToken(token) ⇒ [<code>User</code>](#User)
@@ -1107,4 +1481,7 @@ TODO what to do if called when security tables are already filtered for another 
 | Param | Type |
 | --- | --- |
 | token | <code>String</code> | 
+
+
+* * *
 
