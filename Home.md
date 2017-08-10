@@ -29,7 +29,8 @@
     </tr>
 <tr>
     <td><a href="#User">User</a></td>
-    <td></td>
+    <td><p>Application user account associated with a <a href="#Tenant">Tenant</a>. Security <a href="#Permission">Permissions</a> are granted to users through their <a href="#Role">Role</a> membership.</p>
+</td>
     </tr>
 </tbody>
 </table>
@@ -878,8 +879,9 @@ Removes any lock on the tenant account
 <a name="User"></a>
 
 ## User
+Application user account associated with a [Tenant](#Tenant). Security [Permissions](#Permission) are granted to users through their [Role](#Role) membership.
 
-**Classdoc**: Application user account associated with a [Tenant](#Tenant). Security [Permissions](#Permission) are granted to users through their [Role](#Role) membership.  
+
 
 * [User](#User)
     * [.addRole(role)](#User+addRole) ⇒ [<code>User</code>](#User)
