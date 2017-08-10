@@ -289,7 +289,6 @@ Removes this granted permission from the specified role
     * [.addPermission(permission)](#Role+addPermission) ⇒ [<code>Role</code>](#Role)
         * [~permissionName](#Role+addPermission..permissionName) : <code>String</code>
     * [.addUser(user)](#Role+addUser) ⇒ [<code>Role</code>](#Role)
-        * [~userName](#Role+addUser..userName) : <code>String</code>
     * [.getDisplayName()](#Role+getDisplayName) ⇒ <code>String</code>
     * [.getName()](#Role+getName) ⇒ <code>String</code>
     * [.getPermissions()](#Role+getPermissions) ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
@@ -343,13 +342,6 @@ Grants this role to the specified user
 | --- | --- |
 | user | [<code>User</code>](#User) | 
 
-
-* * *
-
-<a name="Role+addUser..userName"></a>
-
-#### addUser~userName : <code>String</code>
-**Kind**: inner property of [<code>addUser</code>](#Role+addUser)  
 
 * * *
 
@@ -1409,6 +1401,13 @@ Gets the specified tenant. If no tenant name is specified, the current tenant is
 | --- | --- | --- |
 | [name] | <code>String</code> | The name of the tenant to get. Or null to get the current tenant. |
 
+**Example**  
+```js
+//get the tenant of the current user
+var currentUserTenant = scopes.svySecurity.getTenant();
+//get a specificTenant
+var tenant = scopes.svySecurity.getTenant('tenantNameToGet');
+```
 
 * * *
 
