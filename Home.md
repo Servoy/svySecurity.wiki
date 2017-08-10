@@ -155,8 +155,7 @@ Note: This method does not perform any password checks - for validating user pas
 ## Permission
 Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.
 
-**Kind**: global class  
-**Access**: protected  
+
 
 * [Permission](#Permission)
     * [.addRole(role)](#Permission+addRole) ⇒ [<code>Permission</code>](#Permission)
@@ -177,9 +176,8 @@ Represents a security permission in the system. Mapped internally to a Servoy se
 ### permission.addRole(role) ⇒ [<code>Permission</code>](#Permission)
 Grants this permission to a new role
 
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
 **Returns**: [<code>Permission</code>](#Permission) - Returns this permission for call-chaining  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -191,8 +189,7 @@ Grants this permission to a new role
 <a name="Permission+getDisplayName"></a>
 
 ### permission.getDisplayName() ⇒ <code>String</code>
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
-**Access**: public  
+
 
 * * *
 
@@ -201,8 +198,7 @@ Grants this permission to a new role
 ### permission.getName() ⇒ <code>String</code>
 Gets the display name of this permission
 
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
-**Access**: public  
+
 
 * * *
 
@@ -211,16 +207,14 @@ Gets the display name of this permission
 ### permission.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
 Gets all the roles to which this permission is granted
 
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
-**Access**: public  
+
 
 * * *
 
 <a name="Permission+getUsers"></a>
 
 ### permission.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
-**Access**: public  
+
 
 * * *
 
@@ -229,8 +223,7 @@ Gets all the roles to which this permission is granted
 ### permission.hasRole(role) ⇒ <code>Boolean</code>
 Checks if this permission has the specified role
 
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -244,9 +237,8 @@ Checks if this permission has the specified role
 ### permission.removeRole(role) ⇒ [<code>Permission</code>](#Permission)
 Removes this granted permission from the specified role
 
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
 **Returns**: [<code>Permission</code>](#Permission) - Returns this permission for call-chaining  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -258,8 +250,7 @@ Removes this granted permission from the specified role
 <a name="Permission+setDisplayName"></a>
 
 ### permission.setDisplayName([displayName]) ⇒ [<code>Permission</code>](#Permission)
-**Kind**: instance method of [<code>Permission</code>](#Permission)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -272,6 +263,7 @@ Removes this granted permission from the specified role
 
 ### new Permission(record)
 
+
 | Param | Type |
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.permissions&gt;</code> | 
@@ -282,8 +274,7 @@ Removes this granted permission from the specified role
 <a name="Role"></a>
 
 ## Role
-**Kind**: global class  
-**Access**: protected  
+
 
 * [Role](#Role)
     * [.addPermission(permission)](#Role+addPermission) ⇒ [<code>Role</code>](#Role)
@@ -311,9 +302,8 @@ Removes this granted permission from the specified role
 Grants the specified permission to this role. 
 Any users with this role with inherit the permission
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
 **Returns**: [<code>Role</code>](#Role) - this role for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -325,7 +315,7 @@ Any users with this role with inherit the permission
 <a name="Role+addPermission..permissionName"></a>
 
 #### addPermission~permissionName : <code>String</code>
-**Kind**: inner property of [<code>addPermission</code>](#Role+addPermission)  
+
 
 * * *
 
@@ -334,9 +324,8 @@ Any users with this role with inherit the permission
 ### role.addUser(user) ⇒ [<code>Role</code>](#Role)
 Grants this role to the specified user
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
 **Returns**: [<code>Role</code>](#Role) - this role for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -348,8 +337,7 @@ Grants this role to the specified user
 <a name="Role+getDisplayName"></a>
 
 ### role.getDisplayName() ⇒ <code>String</code>
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 * * *
 
@@ -358,8 +346,7 @@ Grants this role to the specified user
 ### role.getName() ⇒ <code>String</code>
 Gets the unique display name of this role
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 * * *
 
@@ -368,8 +355,7 @@ Gets the unique display name of this role
 ### role.getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
 Gets all the permissions granted to this role
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 * * *
 
@@ -378,8 +364,7 @@ Gets all the permissions granted to this role
 ### role.getTenant() ⇒ [<code>Tenant</code>](#Tenant)
 Gets the tenant owning this role
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 * * *
 
@@ -388,8 +373,7 @@ Gets the tenant owning this role
 ### role.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
 Gets all the users to which this role is granted
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 * * *
 
@@ -398,8 +382,7 @@ Gets all the users to which this role is granted
 ### role.hasPermission(permission) ⇒ <code>Boolean</code>
 Checks if this role is granted the specified permission
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -413,8 +396,7 @@ Checks if this role is granted the specified permission
 ### role.hasUser(user) ⇒ <code>Boolean</code>
 Checks if this role is granted to the specified user
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -428,9 +410,8 @@ Checks if this role is granted to the specified user
 ### role.removePermission(permission) ⇒ [<code>Role</code>](#Role)
 Removes the specified permission from this role
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
 **Returns**: [<code>Role</code>](#Role) - this role for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -444,9 +425,8 @@ Removes the specified permission from this role
 ### role.removeUser(user) ⇒ [<code>Role</code>](#Role)
 Removes this granted role from the specified user
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
 **Returns**: [<code>Role</code>](#Role) - this role for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -458,8 +438,7 @@ Removes this granted role from the specified user
 <a name="Role+setDisplayName"></a>
 
 ### role.setDisplayName(displayName) ⇒ [<code>Role</code>](#Role)
-**Kind**: instance method of [<code>Role</code>](#Role)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -473,9 +452,8 @@ Removes this granted role from the specified user
 ### role.setName(name) ⇒ [<code>Role</code>](#Role)
 Sets the display name of this role, must be unique in tenant
 
-**Kind**: instance method of [<code>Role</code>](#Role)  
 **Returns**: [<code>Role</code>](#Role) - this role for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -488,6 +466,7 @@ Sets the display name of this role, must be unique in tenant
 
 ### new Role(record)
 
+
 | Param | Type |
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.roles&gt;</code> | 
@@ -498,8 +477,7 @@ Sets the display name of this role, must be unique in tenant
 <a name="Session"></a>
 
 ## Session
-**Kind**: global class  
-**Access**: protected  
+
 
 * [Session](#Session)
     * [.getEnd()](#Session+getEnd) ⇒ <code>Date</code>
@@ -527,8 +505,7 @@ Sets the display name of this role, must be unique in tenant
 Gets the end datetime of this session, null if the session is still active, or not properly terminated.
 NOTE: If a session is not properly terminated, one can compare the last clien ping property to the start to determine if the session is abandoned
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
@@ -537,8 +514,7 @@ NOTE: If a session is not properly terminated, one can compare the last clien pi
 ### session.getID() ⇒ <code>String</code>
 Gets the internal ID of this session
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
@@ -547,8 +523,7 @@ Gets the internal ID of this session
 ### session.getIPAddress() ⇒ <code>String</code>
 Gets the client IP address of the session
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
@@ -558,8 +533,7 @@ Gets the client IP address of the session
 Gets the most recent time of known session activity.
 NOTE: If a session is not properly terminated, one can compare the last client ping property to the start to determine if the session is abandoned
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
@@ -568,8 +542,7 @@ NOTE: If a session is not properly terminated, one can compare the last client p
 ### session.getStart() ⇒ <code>Date</code>
 Gets the start datetime for this session
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
@@ -579,17 +552,15 @@ Gets the start datetime for this session
 Gets the tenant for this session
 Returns null if the tenant has been deleted. Instead use getTenantName
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
 <a name="Session+getTenantName"></a>
 
 ### session.getTenantName() ⇒ <code>String</code>
-**Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>String</code> - The tenant name at the time of login  
-**Access**: public  
+
 
 * * *
 
@@ -599,8 +570,7 @@ Returns null if the tenant has been deleted. Instead use getTenantName
 Gets the user of this session
 Returns null if the user has been deleted. Instead use getUserName
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 **See**: Session.getUserName  
 
 * * *
@@ -611,17 +581,15 @@ Returns null if the user has been deleted. Instead use getUserName
 Gets the user agent string of the client session.
 The string will be null if the session was not browser-based
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: public  
+
 
 * * *
 
 <a name="Session+getUserName"></a>
 
 ### session.getUserName() ⇒ <code>String</code>
-**Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>String</code> - The user name at the time of login  
-**Access**: public  
+
 
 * * *
 
@@ -630,9 +598,8 @@ The string will be null if the session was not browser-based
 ### session.isAbandoned() ⇒ <code>Boolean</code>
 Indicates if this session was abandoned
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>Boolean</code> - True if this session was not terminated normally, but has timed out  
-**Access**: public  
+
 
 * * *
 
@@ -641,9 +608,8 @@ Indicates if this session was abandoned
 ### session.isActive() ⇒ <code>Boolean</code>
 Indicates if this sesssion is still active
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>Boolean</code> - True if the session has not terminated and has not been inactive for longer than the timeout period  
-**Access**: public  
+
 
 * * *
 
@@ -652,9 +618,8 @@ Indicates if this sesssion is still active
 ### session.isTerminated() ⇒ <code>Boolean</code>
 Indicates if this session was terminated
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
 **Returns**: <code>Boolean</code> - True when session was terminated normally or by timeout from inactivity  
-**Access**: public  
+
 
 * * *
 
@@ -664,8 +629,7 @@ Indicates if this session was terminated
 Records a client ping in the database. Internal user only.
 NOTE: This should only be called within this scope.
 
-**Kind**: instance method of [<code>Session</code>](#Session)  
-**Access**: protected  
+
 
 * * *
 
@@ -673,6 +637,7 @@ NOTE: This should only be called within this scope.
 
 ### new Session(record)
 TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
+
 
 
 | Param | Type |
@@ -685,8 +650,7 @@ TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 <a name="Tenant"></a>
 
 ## Tenant
-**Kind**: global class  
-**Access**: protected  
+
 
 * [Tenant](#Tenant)
     * [.createRole(name)](#Tenant+createRole) ⇒ [<code>Role</code>](#Role)
@@ -717,12 +681,11 @@ TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 ### tenant.createRole(name) ⇒ [<code>Role</code>](#Role)
 Creates a role in this tenant with the specified name
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Throws**:
 
 - <code>String</code> If the role name is not unique
 
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -736,12 +699,11 @@ Creates a role in this tenant with the specified name
 ### tenant.createUser(userName, [password]) ⇒ [<code>User</code>](#User)
 Creates a user with the specified user name
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Throws**:
 
 - <code>String</code> If the user name is not unique
 
-**Access**: public  
+
 **See**: User.setPassword  
 
 | Param | Type | Description |
@@ -758,8 +720,7 @@ Creates a user with the specified user name
 Deletes the role from this tenant. All associated permissions and grants to users are removed immediately.
 Users with active sessions will be affected, but design-time security (CRUD, UI) will not be affected until next log-in.
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -775,8 +736,7 @@ NOTE: USE WITH CAUTION! There is no undo.
 Immediately and permanently deletes the specified user and all supporting records
 User will not be deleted if it has active sessions
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -792,16 +752,14 @@ Gets the active sessions for this tenant
 This includes any sessions from any device or location
 NOTE: Any unterminated sessions are deemed to be active when they not been idle for more than a set timeout period
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
 <a name="Tenant+getDisplayName"></a>
 
 ### tenant.getDisplayName() ⇒ <code>String</code>
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -811,8 +769,7 @@ NOTE: Any unterminated sessions are deemed to be active when they not been idle 
 Indicates the expiration time of the lock
 Lock will remain in place until it expires or it is removed using unlock()
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -821,8 +778,7 @@ Lock will remain in place until it expires or it is removed using unlock()
 ### tenant.getLockReason() ⇒ <code>String</code>
 Indicates the reason for the lock.
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -831,8 +787,7 @@ Indicates the reason for the lock.
 ### tenant.getName() ⇒ <code>String</code>
 Gets the name of this tenant which is unique in system
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -841,9 +796,8 @@ Gets the name of this tenant which is unique in system
 ### tenant.getRole(name) ⇒ [<code>Role</code>](#Role)
 Gets a role by name unique to this tenant
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Returns**: [<code>Role</code>](#Role) - The matching role, or null if not found  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -857,8 +811,7 @@ Gets a role by name unique to this tenant
 ### tenant.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
 Gets the roles for this tenant
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -867,8 +820,7 @@ Gets the roles for this tenant
 ### tenant.getSessionCount() ⇒ <code>Number</code>
 Gets the number of unique logins this tenant has from any location at any time
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -877,9 +829,8 @@ Gets the number of unique logins this tenant has from any location at any time
 ### tenant.getUser(userName) ⇒ [<code>User</code>](#User)
 Gets the named user in this tenant
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
 **Returns**: [<code>User</code>](#User) - The matching user or null of not found  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -893,8 +844,7 @@ Gets the named user in this tenant
 ### tenant.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
 Gets all the users for this tenant
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -903,8 +853,7 @@ Gets all the users for this tenant
 ### tenant.isLocked() ⇒ <code>Boolean</code>
 Indicates if a tenant account is locked
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -915,8 +864,7 @@ Locks the tenant account preventing its users from logging in
 Lock will remain in place until it expires or it is removed using unlock()
 Users with active sessions will be unaffected until subsequent login attempts
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 **See**: unlock  
 
 | Param | Type | Description |
@@ -930,8 +878,7 @@ Users with active sessions will be unaffected until subsequent login attempts
 <a name="Tenant+setDisplayName"></a>
 
 ### tenant.setDisplayName(displayName) ⇒ [<code>Tenant</code>](#Tenant)
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -945,8 +892,7 @@ Users with active sessions will be unaffected until subsequent login attempts
 ### tenant.unlock() ⇒ [<code>Tenant</code>](#Tenant)
 Removes any lock on the tenant account
 
-**Kind**: instance method of [<code>Tenant</code>](#Tenant)  
-**Access**: public  
+
 
 * * *
 
@@ -956,6 +902,7 @@ Removes any lock on the tenant account
 Represents a tenant defined in the system. 
  
 NOTE: Use the global [createTenant](#createTenant) method to create new tenants. The protected constructor is used only internally.
+
 
 
 | Param | Type |
@@ -968,8 +915,7 @@ NOTE: Use the global [createTenant](#createTenant) method to create new tenants.
 <a name="User"></a>
 
 ## User
-**Kind**: global class  
-**Access**: protected  
+
 
 * [User](#User)
     * [.addRole(role)](#User+addRole) ⇒ [<code>User</code>](#User)
@@ -1002,9 +948,8 @@ NOTE: Use the global [createTenant](#createTenant) method to create new tenants.
 ### user.addRole(role) ⇒ [<code>User</code>](#User)
 Grants the specified role to this user
 
-**Kind**: instance method of [<code>User</code>](#User)  
 **Returns**: [<code>User</code>](#User) - This user for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1018,8 +963,7 @@ Grants the specified role to this user
 ### user.checkPassword(password) ⇒ <code>Boolean</code>
 Checks if the specified password matches this user's hashed password
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1033,8 +977,7 @@ Checks if the specified password matches this user's hashed password
 ### user.generateAccessToken([duration]) ⇒ <code>String</code>
 Generates a secure access token to authenticate this user within a window of validity
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1050,8 +993,7 @@ Gets the active sessions for this user
 This includes any sessions from any device or location
 NOTE: Any unterminated sessions are deemed to be active when they not been idle for more than a set timeout period
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1060,8 +1002,7 @@ NOTE: Any unterminated sessions are deemed to be active when they not been idle 
 ### user.getDisplayName() ⇒ <code>String</code>
 Gets the display name for this user, i.e. "Jane Doe"
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1071,8 +1012,7 @@ Gets the display name for this user, i.e. "Jane Doe"
 Indicates when the lock will expire. 
 If no expiration is specified, locks will persist until unlock() is called.
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1081,8 +1021,7 @@ If no expiration is specified, locks will persist until unlock() is called.
 ### user.getLockReason() ⇒ <code>String</code>
 Indicates the reason indicated for lock.
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 **See**: User.lock  
 
 * * *
@@ -1093,8 +1032,7 @@ Indicates the reason indicated for lock.
 Gets all the permissions granted to this user via all of their roles
 Result will exclude duplicates
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1103,8 +1041,7 @@ Result will exclude duplicates
 ### user.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
 Gets all the roles that are granted to this user
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1113,8 +1050,7 @@ Gets all the roles that are granted to this user
 ### user.getSessionCount() ⇒ <code>Number</code>
 Gets the number of unique logins this user has from any location at any time
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1123,8 +1059,7 @@ Gets the number of unique logins this user has from any location at any time
 ### user.getTenant() ⇒ [<code>Tenant</code>](#Tenant)
 Returns the tenant that owns this user
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1133,8 +1068,7 @@ Returns the tenant that owns this user
 ### user.getUserName() ⇒ <code>String</code>
 Gets this username
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 * * *
 
@@ -1143,8 +1077,7 @@ Gets this username
 ### user.hasPermission(permission) ⇒ <code>Boolean</code>
 Checks if the this user is granted the specified permission via their roles
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1158,8 +1091,7 @@ Checks if the this user is granted the specified permission via their roles
 ### user.hasRole(role) ⇒ <code>Boolean</code>
 Checks if this user is granted the specified role
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1173,8 +1105,7 @@ Checks if this user is granted the specified role
 ### user.isLocked() ⇒ <code>Boolean</code>
 Indicates if this user's account is locked
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 **See**: User.lock  
 
 * * *
@@ -1186,8 +1117,7 @@ Locks the user account preventing them from logging in
 Lock will remain in place until it expires or it is removed using unlock()
 Users with active sessions will be unaffected until subsequent login attempts
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 **See**: User.unlock  
 
 | Param | Type | Description |
@@ -1203,9 +1133,8 @@ Users with active sessions will be unaffected until subsequent login attempts
 ### user.removeRole(role) ⇒ [<code>User</code>](#User)
 Removes the specified role from this user
 
-**Kind**: instance method of [<code>User</code>](#User)  
 **Returns**: [<code>User</code>](#User) - This user for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1219,9 +1148,8 @@ Removes the specified role from this user
 ### user.setDisplayName(displayName) ⇒ [<code>User</code>](#User)
 Sets the display name of this user
 
-**Kind**: instance method of [<code>User</code>](#User)  
 **Returns**: [<code>User</code>](#User) - This user for call-chaining  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1236,9 +1164,8 @@ Sets the display name of this user
 Sets the users password. 
 Specified plain-text password will be hashed and cannot be returned.
 
-**Kind**: instance method of [<code>User</code>](#User)  
 **Returns**: [<code>User</code>](#User) - This user for call-chaining  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1252,8 +1179,7 @@ Specified plain-text password will be hashed and cannot be returned.
 ### user.unlock() ⇒ [<code>User</code>](#User)
 Removes any lock on the user account
 
-**Kind**: instance method of [<code>User</code>](#User)  
-**Access**: public  
+
 **See**: User.lock  
 
 * * *
@@ -1261,6 +1187,7 @@ Removes any lock on the user account
 <a name="new_User_new"></a>
 
 ### new User(record)
+
 
 | Param | Type |
 | --- | --- |
@@ -1275,10 +1202,9 @@ Removes any lock on the user account
 Consumes a secure-access token and returns a user if a valid match was found
 Tokens may be used only once to identify a user. Subsequent calls to consume the same token will fail.
 
-**Kind**: global function  
 **Returns**: [<code>User</code>](#User) - The matching user or null if the token is not valid.
 TODO what to do if called when security tables are already filtered for another tenant ?  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1293,9 +1219,8 @@ TODO what to do if called when security tables are already filtered for another 
 Creates and returns new tenant with the specified name.
 Tenants names must be unique in the system.
 
-**Kind**: global function  
 **Returns**: [<code>Tenant</code>](#Tenant) - The tenant that is created  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1311,9 +1236,8 @@ Immediately and permanently deletes the specified tenant and all supporting reco
 Tenant will not be deleted if it has users w/ active sessions
 NOTE: USE WITH CAUTION! There is no undo.
 
-**Kind**: global function  
 **Returns**: <code>Boolean</code> - False if tenant was unable to be deleted, most commonly because of active sessions.  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1325,7 +1249,7 @@ NOTE: USE WITH CAUTION! There is no undo.
 <a name="deleteTenant..tenantName"></a>
 
 ### deleteTenant~tenantName : <code>String</code>
-**Kind**: inner property of [<code>deleteTenant</code>](#deleteTenant)  
+
 
 * * *
 
@@ -1334,8 +1258,7 @@ NOTE: USE WITH CAUTION! There is no undo.
 ## getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
 Gets all the active sessions for this system.
 
-**Kind**: global function  
-**Access**: public  
+
 
 * * *
 
@@ -1344,9 +1267,8 @@ Gets all the active sessions for this system.
 ## getPermission(name) ⇒ [<code>Permission</code>](#Permission)
 Gets a permission by unique display name
 
-**Kind**: global function  
 **Returns**: [<code>Permission</code>](#Permission) - The permission or null if not found  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1360,8 +1282,7 @@ Gets a permission by unique display name
 ## getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
 Gets all of the permissions in this application
 
-**Kind**: global function  
-**Access**: public  
+
 
 * * *
 
@@ -1372,8 +1293,7 @@ Gets the current session, null if no session initialized
 NOTE: Sessions represent authenticated user sessions
 They are not initialized until after login.
 
-**Kind**: global function  
-**Access**: public  
+
 **See**: login();  
 
 * * *
@@ -1383,8 +1303,7 @@ They are not initialized until after login.
 ## getSessionCount() ⇒ <code>Number</code>
 Gets the number of unique logins this system has from any location at any time
 
-**Kind**: global function  
-**Access**: public  
+
 
 * * *
 
@@ -1393,9 +1312,8 @@ Gets the number of unique logins this system has from any location at any time
 ## getTenant([name]) ⇒ [<code>Tenant</code>](#Tenant)
 Gets the specified tenant. If no tenant name is specified, the current tenant is returned
 
-**Kind**: global function  
 **Returns**: [<code>Tenant</code>](#Tenant) - The tenant or null if not found / no logged-in user  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1416,8 +1334,7 @@ var tenant = scopes.svySecurity.getTenant('tenantNameToGet');
 ## getTenants() ⇒ [<code>Array.&lt;Tenant&gt;</code>](#Tenant)
 Get all the tenants in the system
 
-**Kind**: global function  
-**Access**: public  
+
 
 * * *
 
@@ -1426,8 +1343,7 @@ Get all the tenants in the system
 ## getUser([userName], [tenantName]) ⇒ [<code>User</code>](#User)
 Gets the user by specified username, or null to get the current logged-in user
 
-**Kind**: global function  
-**Access**: public  
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1440,8 +1356,7 @@ Gets the user by specified username, or null to get the current logged-in user
 <a name="getUsers"></a>
 
 ## getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
-**Kind**: global function  
-**Access**: public  
+
 
 * * *
 
@@ -1455,9 +1370,8 @@ if no permissions have been granted to the specified user.
 This method internally calls the standard Servoy security.login. 
 Note: This method does not perform any password checks - for validating user password use: User.checkPassword(password).
 
-**Kind**: global function  
 **Returns**: <code>Boolean</code> - Returns true if the login was successful, otherwise false.  
-**Access**: public  
+
 
 | Param | Type |
 | --- | --- |
@@ -1471,8 +1385,7 @@ Note: This method does not perform any password checks - for validating user pas
 ## logout()
 Logs the current user out of the application and closes the active session.
 
-**Kind**: global function  
-**Access**: public  
+
 
 * * *
 
@@ -1481,8 +1394,7 @@ Logs the current user out of the application and closes the active session.
 ## activeTenantName : <code>String</code>
 Stores the tenant name of the current user. Used internally for relation filters.
 
-**Kind**: global variable  
-**Access**: protected  
+
 
 * * *
 
@@ -1491,8 +1403,7 @@ Stores the tenant name of the current user. Used internally for relation filters
 ## activeUserName : <code>String</code>
 Stores the username of the current user. Used internally for relation filters.
 
-**Kind**: global variable  
-**Access**: protected  
+
 
 * * *
 
@@ -1501,8 +1412,7 @@ Stores the username of the current user. Used internally for relation filters.
 ## sessionID : <code>String</code>
 Stores the session ID of the current user. Used internally for relation filters.
 
-**Kind**: global variable  
-**Access**: protected  
+
 
 * * *
 
