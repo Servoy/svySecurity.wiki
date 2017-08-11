@@ -45,6 +45,19 @@
   </thead>
   <tbody>
 <tr>
+    <td><a href="#changeExternalDBTransactionSupportFlag">changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)</a></td>
+    <td><p>Use this method to change the behavior of the svySecurity module with respect
+to DB transactions.</p>
+<p>If the flag is set to false (default) then when saving or deleting security-related records 
+if an external DB transaction is detected the operation will fail.
+If the flag is set to true then when saving or deleting security-related records the
+module will start/commit a DB transaction only if an external DB transaction 
+is not detected. On exceptions any DB transaction will be rolled back
+regardless if it is started internally or externally (exceptions will be propagated
+to the external transaction so callers will be able to react on them accordingly)</p>
+</td>
+    </tr>
+<tr>
     <td><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></td>
     <td><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
 Tokens may be used only once to identify a user. 
@@ -57,6 +70,11 @@ Secure-access tokens are created with <a href="#User+generateAccessToken">genera
     <td><a href="#createTenant">createTenant(name)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></td>
     <td><p>Creates and returns a new tenant with the specified name.
 The names of tenants must be unique in the system.</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="#deleteRecord">deleteRecord(record)</a></td>
+    <td><p>Utility to delete record with errors thrown</p>
 </td>
     </tr>
 <tr>
@@ -1294,6 +1312,32 @@ Use [createUser](#Tenant+createUser) to create user objects. Creating user objec
 
 * * *
 
+<a name="changeExternalDBTransactionSupportFlag"></a>
+
+## changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)
+Use this method to change the behavior of the svySecurity module with respect
+to DB transactions.
+
+If the flag is set to false (default) then when saving or deleting security-related records 
+if an external DB transaction is detected the operation will fail.
+If the flag is set to true then when saving or deleting security-related records the
+module will start/commit a DB transaction only if an external DB transaction 
+is not detected. On exceptions any DB transaction will be rolled back
+regardless if it is started internally or externally (exceptions will be propagated
+to the external transaction so callers will be able to react on them accordingly)
+
+
+**Note**: If using external DB transactions then callers are responsible for refreshing
+the state of security-related objects upon transaction rollbacks which occur after
+successful calls to the svySecurity API.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| mustSupportExternalTransactions | <code>Boolean</code> | The value for the supportExternalDBTransaction flag to set. |
+
+
+* * *
+
 <a name="consumeAccessToken"></a>
 
 ## consumeAccessToken(token) ⇒ [<code>User</code>](#User)
@@ -1326,6 +1370,20 @@ The names of tenants must be unique in the system.
 | Param | Type | Description |
 | --- | --- | --- |
 | name | <code>String</code> | The name of the tenant. Must be unique. |
+
+
+* * *
+
+<a name="deleteRecord"></a>
+
+## deleteRecord(record)
+Utility to delete record with errors thrown
+
+
+
+| Param | Type |
+| --- | --- |
+| record | <code>JSRecord</code> | 
 
 
 * * *
