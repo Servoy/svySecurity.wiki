@@ -21,17 +21,6 @@
 ## Functions
 
 <dl>
-<dt><a href="#changeExternalDBTransactionSupportFlag">changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)</a></dt>
-<dd><p>Use this method to change the behavior of the svySecurity module with respect
-to DB transactions.</p>
-<p>If the flag is set to false (default) then when saving or deleting security-related records 
-if an external DB transaction is detected the operation will fail.
-If the flag is set to true then when saving or deleting security-related records the
-module will start/commit a DB transaction only if an external DB transaction 
-is not detected. On exceptions any DB transaction will be rolled back
-regardless if it is started internally or externally (exceptions will be propagated
-to the external transaction so callers will be able to react on them accordingly)</p>
-</dd>
 <dt><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></dt>
 <dd><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
 Tokens may be used only once to identify a user. 
@@ -1252,32 +1241,6 @@ Use [createUser](#Tenant+createUser) to create user objects. Creating user objec
 | Param | Type |
 | --- | --- |
 | record | <code>JSRecord.&lt;svy_security.users&gt;</code> | 
-
-
-* * *
-
-<a name="changeExternalDBTransactionSupportFlag"></a>
-
-## changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)
-Use this method to change the behavior of the svySecurity module with respect
-to DB transactions.
-
-If the flag is set to false (default) then when saving or deleting security-related records 
-if an external DB transaction is detected the operation will fail.
-If the flag is set to true then when saving or deleting security-related records the
-module will start/commit a DB transaction only if an external DB transaction 
-is not detected. On exceptions any DB transaction will be rolled back
-regardless if it is started internally or externally (exceptions will be propagated
-to the external transaction so callers will be able to react on them accordingly)
-
-
-**Note**: If using external DB transactions then callers are responsible for refreshing
-the state of security-related objects upon transaction rollbacks which occur after
-successful calls to the svySecurity API.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| mustSupportExternalTransactions | <code>Boolean</code> | The value for the supportExternalDBTransaction flag to set. |
 
 
 * * *
