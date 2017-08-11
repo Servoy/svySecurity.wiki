@@ -1,52 +1,28 @@
 ## Classes
 
-<table>
-  <thead>
-    <tr>
-      <th>Global</th><th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-<tr>
-    <td><a href="#Permission">Permission</a></td>
-    <td><p>Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#Role">Role</a></td>
-    <td><p>Security role which can have <a href="#User">user</a> members and can be granted <a href="#Permission">permissions</a>.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#Session">Session</a></td>
-    <td><p>Security application session created by a <a href="#User">User</a> which starts when the user <a href="#login">logs in</a> and ends when the user <a href="#logout">logs out</a>.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#Tenant">Tenant</a></td>
-    <td><p>Tenant account which is used to segregate all data. <a href="#User">Users</a> and <a href="#Role">Roles</a> belong to a Tenant.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#User">User</a></td>
-    <td><p>Application user account associated with a <a href="#Tenant">Tenant</a>. Security <a href="#Permission">Permissions</a> are granted to users through their <a href="#Role">Role</a> membership.</p>
-</td>
-    </tr>
-</tbody>
-</table>
+<dl>
+<dt><a href="#Permission">Permission</a></dt>
+<dd><p>Represents a security permission in the system. Mapped internally to a Servoy security group which must be defined.</p>
+</dd>
+<dt><a href="#Role">Role</a></dt>
+<dd><p>Security role which can have <a href="#User">user</a> members and can be granted <a href="#Permission">permissions</a>.</p>
+</dd>
+<dt><a href="#Session">Session</a></dt>
+<dd><p>Security application session created by a <a href="#User">User</a> which starts when the user <a href="#login">logs in</a> and ends when the user <a href="#logout">logs out</a>.</p>
+</dd>
+<dt><a href="#Tenant">Tenant</a></dt>
+<dd><p>Tenant account which is used to segregate all data. <a href="#User">Users</a> and <a href="#Role">Roles</a> belong to a Tenant.</p>
+</dd>
+<dt><a href="#User">User</a></dt>
+<dd><p>Application user account associated with a <a href="#Tenant">Tenant</a>. Security <a href="#Permission">Permissions</a> are granted to users through their <a href="#Role">Role</a> membership.</p>
+</dd>
+</dl>
 
 ## Functions
 
-<table>
-  <thead>
-    <tr>
-      <th>Global</th><th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-<tr>
-    <td><a href="#changeExternalDBTransactionSupportFlag">changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)</a></td>
-    <td><p>Use this method to change the behavior of the svySecurity module with respect
+<dl>
+<dt><a href="#changeExternalDBTransactionSupportFlag">changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)</a></dt>
+<dd><p>Use this method to change the behavior of the svySecurity module with respect
 to DB transactions.</p>
 <p>If the flag is set to false (default) then when saving or deleting security-related records 
 if an external DB transaction is detected the operation will fail.
@@ -55,100 +31,68 @@ module will start/commit a DB transaction only if an external DB transaction
 is not detected. On exceptions any DB transaction will be rolled back
 regardless if it is started internally or externally (exceptions will be propagated
 to the external transaction so callers will be able to react on them accordingly)</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></td>
-    <td><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
+</dd>
+<dt><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></dt>
+<dd><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
 Tokens may be used only once to identify a user. 
 Subsequent calls to consume the same token will fail.
 Secure-access tokens are created with <a href="#User+generateAccessToken">generateAccessToken</a></p>
 <p>TODO what to do if called when security tables are already filtered for another tenant ?</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#createTenant">createTenant(name)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></td>
-    <td><p>Creates and returns a new tenant with the specified name.
+</dd>
+<dt><a href="#createTenant">createTenant(name)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
+<dd><p>Creates and returns a new tenant with the specified name.
 The names of tenants must be unique in the system.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#deleteRecord">deleteRecord(record)</a></td>
-    <td><p>Utility to delete record with errors thrown</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#deleteTenant">deleteTenant(tenant)</a> ⇒ <code>Boolean</code></td>
-    <td><p>Immediately and permanently deletes the specified tenant and all records associated with it, including all users and roles.
+</dd>
+<dt><a href="#deleteRecord">deleteRecord(record)</a></dt>
+<dd><p>Utility to delete record with errors thrown</p>
+</dd>
+<dt><a href="#deleteTenant">deleteTenant(tenant)</a> ⇒ <code>Boolean</code></dt>
+<dd><p>Immediately and permanently deletes the specified tenant and all records associated with it, including all users and roles.
 Tenant will not be deleted if it has users with active sessions.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></td>
-    <td><p>Gets all active sessions for the application.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></td>
-    <td><p>Gets a permission by its unique permission name.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">Array.&lt;Permission&gt;</a></code></td>
-    <td><p>Gets all permissions available in this application.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getSession">getSession()</a> ⇒ <code><a href="#Session">Session</a></code></td>
-    <td><p>Gets the current user session or null if no session initialized (no user is currently <a href="#login">logged in</a>).</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getSessionCount">getSessionCount()</a> ⇒ <code>Number</code></td>
-    <td><p>Gets the number of all unique sessions which have ever been initialized in the application.
+</dd>
+<dt><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></dt>
+<dd><p>Gets all active sessions for the application.</p>
+</dd>
+<dt><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></dt>
+<dd><p>Gets a permission by its unique permission name.</p>
+</dd>
+<dt><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">Array.&lt;Permission&gt;</a></code></dt>
+<dd><p>Gets all permissions available in this application.</p>
+</dd>
+<dt><a href="#getSession">getSession()</a> ⇒ <code><a href="#Session">Session</a></code></dt>
+<dd><p>Gets the current user session or null if no session initialized (no user is currently <a href="#login">logged in</a>).</p>
+</dd>
+<dt><a href="#getSessionCount">getSessionCount()</a> ⇒ <code>Number</code></dt>
+<dd><p>Gets the number of all unique sessions which have ever been initialized in the application.
 This includes both active sessions (for users currently logged in the application) 
 and inactive sessions (sessions from the past which have already been closed).</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getTenant">getTenant([name])</a> ⇒ <code><a href="#Tenant">Tenant</a></code></td>
-    <td><p>Gets a tenant by its unique tenant name. 
+</dd>
+<dt><a href="#getTenant">getTenant([name])</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
+<dd><p>Gets a tenant by its unique tenant name. 
 If tenant name is not specified then will return the tenant of the currently logged in user.
 If tenant name is not specified and no user is currently logged in then will return null.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getTenants">getTenants()</a> ⇒ <code><a href="#Tenant">Array.&lt;Tenant&gt;</a></code></td>
-    <td><p>Gets all tenants in the system.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getUser">getUser([userName], [tenantName])</a> ⇒ <code><a href="#User">User</a></code></td>
-    <td><p>Gets a user by the specified username and tenant name. 
+</dd>
+<dt><a href="#getTenants">getTenants()</a> ⇒ <code><a href="#Tenant">Array.&lt;Tenant&gt;</a></code></dt>
+<dd><p>Gets all tenants in the system.</p>
+</dd>
+<dt><a href="#getUser">getUser([userName], [tenantName])</a> ⇒ <code><a href="#User">User</a></code></dt>
+<dd><p>Gets a user by the specified username and tenant name. 
 If username is not specified will return the user currently logged in the application, if available.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></td>
-    <td><p>Gets all users in the system.</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#login">login(user)</a> ⇒ <code>Boolean</code></td>
-    <td><p>Logs in the specified user and initializes a new <a href="#Session">Session</a> for it.
+</dd>
+<dt><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></dt>
+<dd><p>Gets all users in the system.</p>
+</dd>
+<dt><a href="#login">login(user)</a> ⇒ <code>Boolean</code></dt>
+<dd><p>Logs in the specified user and initializes a new <a href="#Session">Session</a> for it.
 The login request will not be successful if the user account or the parent <a href="#User+getTenant">tenant</a> account <a href="#User+isLocked">is locked</a> and the lock has not <a href="#User+getLockExpiration">expired</a> yet.
 The login request will not be successful also if no <a href="#User+getPermissions">permissions</a> have been granted to the specified user.
 This method internally calls the standard Servoy security.login().</p>
-</td>
-    </tr>
-<tr>
-    <td><a href="#logout">logout()</a></td>
-    <td><p>Logs the current user out of the application and closes the associated <a href="#Session">Session</a>.
+</dd>
+<dt><a href="#logout">logout()</a></dt>
+<dd><p>Logs the current user out of the application and closes the associated <a href="#Session">Session</a>.
 This method internally calls security.logout() to end the Servoy client session.</p>
-</td>
-    </tr>
-</tbody>
-</table>
+</dd>
+</dl>
 
 <a name="Permission"></a>
 
