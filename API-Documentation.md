@@ -1370,7 +1370,7 @@ If tenant name is not specified and no user is currently logged in then will ret
 
 **Example**  
 ```js
-//gt the tenant of the current user
+//get the tenant of the current user
 var currentUserTenant = scopes.svySecurity.getTenant();
 //get a specific tenant
 var tenant = scopes.svySecurity.getTenant('tenantNameToGet');
