@@ -112,7 +112,7 @@ The permission will be granted to all users that are members of the specified ro
 
 | Param | Type | Description |
 | --- | --- | --- |
-| role | [<code>Role</code>](#Role) \| <code>String</code> | The role object or the name of the role to which the permission should be granted. |
+| role | [<code>Role</code>](#Role) | The role object to which the permission should be granted. |
 
 
 * * *
