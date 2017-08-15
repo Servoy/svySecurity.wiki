@@ -32,9 +32,6 @@ Secure-access tokens are created with <a href="#User+generateAccessToken">genera
 <dd><p>Creates and returns a new tenant with the specified name.
 The names of tenants must be unique in the system.</p>
 </dd>
-<dt><a href="#deleteRecord">deleteRecord(record)</a></dt>
-<dd><p>Utility to delete record with errors thrown</p>
-</dd>
 <dt><a href="#deleteTenant">deleteTenant(tenant)</a> ⇒ <code>Boolean</code></dt>
 <dd><p>Immediately and permanently deletes the specified tenant and all records associated with it, including all users and roles.
 Tenant will not be deleted if it has users with active sessions.</p>
@@ -1281,20 +1278,6 @@ The names of tenants must be unique in the system.
 
 * * *
 
-<a name="deleteRecord"></a>
-
-## deleteRecord(record)
-Utility to delete record with errors thrown
-
-
-
-| Param | Type |
-| --- | --- |
-| record | <code>JSRecord</code> | 
-
-
-* * *
-
 <a name="deleteTenant"></a>
 
 ## deleteTenant(tenant) ⇒ <code>Boolean</code>
@@ -1385,6 +1368,13 @@ If tenant name is not specified and no user is currently logged in then will ret
 | --- | --- | --- |
 | [name] | <code>String</code> | The name of the tenant to get. Or null to get the current tenant. |
 
+**Example**  
+```js
+//gt the tenant of the current user
+var currentUserTenant = scopes.svySecurity.getTenant();
+//get a specific tenant
+var tenant = scopes.svySecurity.getTenant('tenantNameToGet');
+```
 
 * * *
 
