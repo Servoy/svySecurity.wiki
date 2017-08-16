@@ -23,7 +23,7 @@
 <dl>
 <dt><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></dt>
 <dd><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
-Tokens may be used only once to identify a user. 
+Tokens may be used only once to identify a user.
 Subsequent calls to consume the same token will fail.
 Secure-access tokens are created with <a href="#User+generateAccessToken">generateAccessToken</a></p>
 <p>TODO what to do if called when security tables are already filtered for another tenant ?</p>
@@ -45,16 +45,20 @@ Tenant will not be deleted if it has users with active sessions.</p>
 <dt><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">Array.&lt;Permission&gt;</a></code></dt>
 <dd><p>Gets all permissions available in this application.</p>
 </dd>
+<dt><a href="#getRole">getRole(roleName, [tenantName])</a> ⇒ <code><a href="#Role">Role</a></code></dt>
+<dd><p>Gets a role by the specified role name and tenant name.
+If tenant name is not specified will use the tenant of the user currently logged in the application, if available.</p>
+</dd>
 <dt><a href="#getSession">getSession()</a> ⇒ <code><a href="#Session">Session</a></code></dt>
 <dd><p>Gets the current user session or null if no session initialized (no user is currently <a href="#login">logged in</a>).</p>
 </dd>
 <dt><a href="#getSessionCount">getSessionCount()</a> ⇒ <code>Number</code></dt>
 <dd><p>Gets the number of all unique sessions which have ever been initialized in the application.
-This includes both active sessions (for users currently logged in the application) 
+This includes both active sessions (for users currently logged in the application)
 and inactive sessions (sessions from the past which have already been closed).</p>
 </dd>
 <dt><a href="#getTenant">getTenant([name])</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
-<dd><p>Gets a tenant by its unique tenant name. 
+<dd><p>Gets a tenant by its unique tenant name.
 If tenant name is not specified then will return the tenant of the currently logged in user.
 If tenant name is not specified and no user is currently logged in then will return null.</p>
 </dd>
@@ -62,7 +66,7 @@ If tenant name is not specified and no user is currently logged in then will ret
 <dd><p>Gets all tenants in the system.</p>
 </dd>
 <dt><a href="#getUser">getUser([userName], [tenantName])</a> ⇒ <code><a href="#User">User</a></code></dt>
-<dd><p>Gets a user by the specified username and tenant name. 
+<dd><p>Gets a user by the specified username and tenant name.
 If username is not specified will return the user currently logged in the application, if available.</p>
 </dd>
 <dt><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></dt>
@@ -131,7 +135,7 @@ The display name can be set using [setDisplayName](#Permission+setDisplayName).
 <a name="Permission+getName"></a>
 
 ### permission.getName() ⇒ <code>String</code>
-Gets the name of this permission. 
+Gets the name of this permission.
 The permission name is unique in the system and matches a Servoy security group name.
 
 **Returns**: <code>String</code> - The name of the permission.  
@@ -208,8 +212,8 @@ Sets the display name of this permission.
 <a name="new_Permission_new"></a>
 
 ### new Permission(record)
-Permission objects cannot be created through the API. 
-They are created automatically when the scope is loaded. 
+Permission objects cannot be created through the API.
+They are created automatically when the scope is loaded.
 Use [getPermission](#getPermission) or [getPermissions](#getPermissions) to get permission objects.
 Creating permission objects with the new operator is reserved for internal use only.
 
@@ -242,7 +246,6 @@ Security role which can have [user](#User) members and can be granted [permissio
     * [.removePermission(permission)](#Role+removePermission) ⇒ [<code>Role</code>](#Role)
     * [.removeUser(user)](#Role+removeUser) ⇒ [<code>Role</code>](#Role)
     * [.setDisplayName(displayName)](#Role+setDisplayName) ⇒ [<code>Role</code>](#Role)
-    * [.setName(name)](#Role+setName) ⇒ [<code>Role</code>](#Role)
     * [new Role(record)](#new_Role_new)
 
 
@@ -251,7 +254,7 @@ Security role which can have [user](#User) members and can be granted [permissio
 <a name="Role+addPermission"></a>
 
 ### role.addPermission(permission) ⇒ [<code>Role</code>](#Role)
-Grants the specified permission to this role. 
+Grants the specified permission to this role.
 Any users that are members of this role will be granted the permission.
 
 **Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.  
@@ -407,25 +410,10 @@ Sets the display name of this role.
 
 * * *
 
-<a name="Role+setName"></a>
-
-### role.setName(name) ⇒ [<code>Role</code>](#Role)
-Sets the name of this role. The role name must be unique to the associated tenant.
-
-**Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.  
-
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | The role name to use. |
-
-
-* * *
-
 <a name="new_Role_new"></a>
 
 ### new Role(record)
-Use [createRole](#Tenant+createRole) to create role objects. 
+Use [createRole](#Tenant+createRole) to create role objects.
 Creating role objects with the new operator is reserved for internal use only.
 
 
@@ -523,7 +511,7 @@ The session start date/time is set by [login](#login).
 
 ### session.getTenant() ⇒ [<code>Tenant</code>](#Tenant)
 Gets the tenant associated with this session.
-Returns null if the tenant has been deleted. 
+Returns null if the tenant has been deleted.
 In such cases use [getTenantName](#Session+getTenantName) as it will be preserved even if the tenant account is deleted.
 
 
@@ -545,7 +533,7 @@ It will be available even if the associated tenant account is deleted.
 
 ### session.getUser() ⇒ [<code>User</code>](#User)
 Gets the user who created this session.
-Returns null if the user account has been deleted. 
+Returns null if the user account has been deleted.
 In such cases use [getUserName](#Session+getUserName) as it will be preserved even if the user account is deleted.
 
 **Returns**: [<code>User</code>](#User) - The user who created this session or null if the user account has been deleted.  
@@ -617,9 +605,9 @@ Records a client ping in the database. Internal-use only.
 <a name="new_Session_new"></a>
 
 ### new Session(record)
-Session objects cannot be created through the API. 
+Session objects cannot be created through the API.
 They are created automatically when a user is logged in.
-Use [getSession](#getSession) to get the current session or [getActiveSessions](#getActiveSessions) to get all active sessions. 
+Use [getSession](#getSession) to get the current session or [getActiveSessions](#getActiveSessions) to get all active sessions.
 Creating session objects with the new operator is reserved for internal use only.
 
 TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
@@ -708,7 +696,7 @@ Use [setPassword](#User+setPassword) to set or change the user password.
 <a name="Tenant+deleteRole"></a>
 
 ### tenant.deleteRole(role) ⇒ [<code>Tenant</code>](#Tenant)
-Deletes the specified role from this tenant. 
+Deletes the specified role from this tenant.
 All associated permissions and grants to users are removed immediately.
 Users with active sessions will be affected, but design-time security (CRUD, UI) will not be affected until next log-in.
 
@@ -742,7 +730,7 @@ The user will not be deleted if it has active sessions.
 <a name="Tenant+getActiveSessions"></a>
 
 ### tenant.getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
-Gets the active sessions for users associated with this tenant. 
+Gets the active sessions for users associated with this tenant.
 This includes any sessions from any device and any location for users associated with this tenant.
 
 **Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array with all active sessions for users associated with this tenant or an empty array if the are no active sessions.  
@@ -786,7 +774,7 @@ Gets the reason for the account lock created by [lock](#Tenant+lock).
 <a name="Tenant+getName"></a>
 
 ### tenant.getName() ⇒ <code>String</code>
-Gets the name of this tenant. 
+Gets the name of this tenant.
 Tenant names are unique in the system and are specified when the tenant is created.
 
 **Returns**: <code>String</code> - The name of this tenant.  
@@ -822,8 +810,8 @@ Gets the roles associated with this tenant.
 <a name="Tenant+getSessionCount"></a>
 
 ### tenant.getSessionCount() ⇒ <code>Number</code>
-Gets the number of all unique sessions which have ever been initialized in the system by users associated with this tenant. 
-This includes both active sessions (for users currently logged in the application) 
+Gets the number of all unique sessions which have ever been initialized in the system by users associated with this tenant.
+This includes both active sessions (for users currently logged in the application)
 and inactive sessions (sessions from the past which have already been terminated).
 
 **Returns**: <code>Number</code> - The number of all sessions (active and inactive) for users associated with this tenant.  
@@ -1008,7 +996,7 @@ The generated access token can be used with [consumeAccessToken](#consumeAccessT
 <a name="User+getActiveSessions"></a>
 
 ### user.getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
-Gets the active sessions this user. 
+Gets the active sessions this user.
 This includes any sessions from any device and any location for this user.
 
 **Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array with all active sessions for this user or an empty array if the are no active sessions.  
@@ -1055,7 +1043,7 @@ Gets the reason for the account lock created by [lock](#User+lock).
 Gets all the permissions granted to this user via its roles membership.
 Result will exclude duplicates.
 Permissions cannot be granted directly to the user.
-Use [addRole](#User+addRole) or [addUser](#Role+addUser) to make the user a member 
+Use [addRole](#User+addRole) or [addUser](#Role+addUser) to make the user a member
 of specific roles and all role permissions will be granted to the user.
 
 **Returns**: [<code>Array.&lt;Permission&gt;</code>](#Permission) - An array with the permissions granted to this user or an empty array if the user has no permissions.  
@@ -1076,8 +1064,8 @@ Gets all the roles that this user is member of.
 <a name="User+getSessionCount"></a>
 
 ### user.getSessionCount() ⇒ <code>Number</code>
-Gets the number of all unique sessions which have ever been initialized in the system by this user. 
-This includes both active sessions (for users currently logged in the application) 
+Gets the number of all unique sessions which have ever been initialized in the system by this user.
+This includes both active sessions (for users currently logged in the application)
 and inactive sessions (sessions from the past which have already been terminated).
 
 **Returns**: <code>Number</code> - The number of all sessions (active and inactive) for this user.  
@@ -1111,7 +1099,7 @@ The username cannot be changed after the user is created and is unique to the as
 ### user.hasPermission(permission) ⇒ <code>Boolean</code>
 Checks if the this user is granted the specified permission via the user's role membership.
 Permissions cannot be granted directly to the user.
-Use [addRole](#User+addRole) or [addUser](#Role+addUser) to make the user a member 
+Use [addRole](#User+addRole) or [addUser](#Role+addUser) to make the user a member
 of specific roles and all role permissions will be granted to the user.
 
 **Returns**: <code>Boolean</code> - True if the user has been granted the specified permission.  
@@ -1171,7 +1159,7 @@ Can be called even if the user account is already locked. In such cases the lock
 <a name="User+removeRole"></a>
 
 ### user.removeRole(role) ⇒ [<code>User</code>](#User)
-Removes the membership of this user from the specified role. 
+Removes the membership of this user from the specified role.
 All permissions of the role will no longer be granted to the user.
 
 **Returns**: [<code>User</code>](#User) - This user for call-chaining support.  
@@ -1202,8 +1190,8 @@ Sets the display name of this user.
 <a name="User+setPassword"></a>
 
 ### user.setPassword(password) ⇒ [<code>User</code>](#User)
-Sets the users password. 
-The specified plain-text password will not be stored. 
+Sets the users password.
+The specified plain-text password will not be stored.
 Only its hash will be stored and used for password validation.
 The actual plain-text password cannot be retrieved from the stored hash.
 
@@ -1246,7 +1234,7 @@ Use [createUser](#Tenant+createUser) to create user objects. Creating user objec
 
 ## consumeAccessToken(token) ⇒ [<code>User</code>](#User)
 Consumes a secure-access token and returns the user associated with the token if a valid match was found.
-Tokens may be used only once to identify a user. 
+Tokens may be used only once to identify a user.
 Subsequent calls to consume the same token will fail.
 Secure-access tokens are created with [generateAccessToken](#User+generateAccessToken)
 
@@ -1273,7 +1261,7 @@ The names of tenants must be unique in the system.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name | <code>String</code> | The name of the tenant. Must be unique. |
+| name | <code>String</code> | The name of the tenant. Must be unique and no longer than 50 characters. |
 
 
 * * *
@@ -1331,6 +1319,24 @@ Gets all permissions available in this application.
 
 * * *
 
+<a name="getRole"></a>
+
+## getRole(roleName, [tenantName]) ⇒ [<code>Role</code>](#Role)
+Gets a role by the specified role name and tenant name.
+If tenant name is not specified will use the tenant of the user currently logged in the application, if available.
+
+**Returns**: [<code>Role</code>](#Role) - The specified role or null if not found.  
+
+**Note**: Will fail if tenant is not specified and user is not logged in and multiple roles are found with the specified role name but associated with different tenants.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| roleName | <code>String</code> | The name of the role to get. |
+| [tenantName] | <code>String</code> | If not specified will use the tenant of the current logged in user (if user is not currently logged in |
+
+
+* * *
+
 <a name="getSession"></a>
 
 ## getSession() ⇒ [<code>Session</code>](#Session)
@@ -1346,7 +1352,7 @@ Gets the current user session or null if no session initialized (no user is curr
 
 ## getSessionCount() ⇒ <code>Number</code>
 Gets the number of all unique sessions which have ever been initialized in the application.
-This includes both active sessions (for users currently logged in the application) 
+This includes both active sessions (for users currently logged in the application)
 and inactive sessions (sessions from the past which have already been closed).
 
 **Returns**: <code>Number</code> - The number of all sessions (active and closed).  
@@ -1357,7 +1363,7 @@ and inactive sessions (sessions from the past which have already been closed).
 <a name="getTenant"></a>
 
 ## getTenant([name]) ⇒ [<code>Tenant</code>](#Tenant)
-Gets a tenant by its unique tenant name. 
+Gets a tenant by its unique tenant name.
 If tenant name is not specified then will return the tenant of the currently logged in user.
 If tenant name is not specified and no user is currently logged in then will return null.
 
@@ -1391,11 +1397,12 @@ Gets all tenants in the system.
 <a name="getUser"></a>
 
 ## getUser([userName], [tenantName]) ⇒ [<code>User</code>](#User)
-Gets a user by the specified username and tenant name. 
+Gets a user by the specified username and tenant name.
 If username is not specified will return the user currently logged in the application, if available.
 
 **Returns**: [<code>User</code>](#User) - The specified user (or current user if parameters are not specified) or null if the specified user does not exist (or if parameters are not specified and a user is not logged in currently).  
 
+**Note**: Will fail if tenant is not specified and user is not logged in and multiple users are found with the specified username but associated with different tenants.  
 
 | Param | Type | Description |
 | --- | --- | --- |
