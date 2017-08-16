@@ -26,7 +26,6 @@
 Tokens may be used only once to identify a user.
 Subsequent calls to consume the same token will fail.
 Secure-access tokens are created with <a href="#User+generateAccessToken">generateAccessToken</a></p>
-<p>TODO what to do if called when security tables are already filtered for another tenant ?</p>
 </dd>
 <dt><a href="#createTenant">createTenant(name)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
 <dd><p>Creates and returns a new tenant with the specified name.
@@ -469,6 +468,7 @@ The session end date/time is set by [logout](#logout).
 
 ### session.getID() ⇒ <code>String</code>
 Gets the internal unique ID of this session.
+This matches the Servoy Client ID as seen in the Servoy App Server admin page.
 
 **Returns**: <code>String</code> - The internal unique ID of this session.  
 
@@ -609,8 +609,6 @@ Session objects cannot be created through the API.
 They are created automatically when a user is logged in.
 Use [getSession](#getSession) to get the current session or [getActiveSessions](#getActiveSessions) to get all active sessions.
 Creating session objects with the new operator is reserved for internal use only.
-
-TODO Tie to servoy session JSClient ID and refactor isXXX methods ?
 
 
 
@@ -1238,10 +1236,9 @@ Tokens may be used only once to identify a user.
 Subsequent calls to consume the same token will fail.
 Secure-access tokens are created with [generateAccessToken](#User+generateAccessToken)
 
-TODO what to do if called when security tables are already filtered for another tenant ?
-
 **Returns**: [<code>User</code>](#User) - The user associated with the specified token or null if the token is not valid or has expired.  
 
+**Note**: An error will be thrown if this method is called from within an active user session.  
 
 | Param | Type | Description |
 | --- | --- | --- |
