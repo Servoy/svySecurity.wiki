@@ -38,9 +38,6 @@ Tenant will not be deleted if it has users with active sessions.</p>
 <dt><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></dt>
 <dd><p>Gets all active sessions for the application.</p>
 </dd>
-<dt><a href="#getInactiveSessionTimeout">getInactiveSessionTimeout()</a> ⇒ <code>Number</code></dt>
-<dd><p>Gets the period of time (in milliseconds) of inactivity after which a user session will be considered abandoned</p>
-</dd>
 <dt><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></dt>
 <dd><p>Gets a permission by its unique permission name.</p>
 </dd>
@@ -435,10 +432,12 @@ Security application session created by a [User](#User) which starts when the us
 
 
 * [Session](#Session)
+    * [.getDuration()](#Session+getDuration) ⇒ <code>Number</code>
     * [.getEnd()](#Session+getEnd) ⇒ <code>Date</code>
     * [.getID()](#Session+getID) ⇒ <code>String</code>
     * [.getIPAddress()](#Session+getIPAddress) ⇒ <code>String</code>
     * [.getLastActivity()](#Session+getLastActivity) ⇒ <code>Date</code>
+    * [.getServoyClientID()](#Session+getServoyClientID) ⇒ <code>String</code>
     * [.getStart()](#Session+getStart) ⇒ <code>Date</code>
     * [.getTenant()](#Session+getTenant) ⇒ [<code>Tenant</code>](#Tenant)
     * [.getTenantName()](#Session+getTenantName) ⇒ <code>String</code>
@@ -451,6 +450,17 @@ Security application session created by a [User](#User) which starts when the us
     * [.sendPing()](#Session+sendPing)
     * [new Session(record)](#new_Session_new)
 
+
+* * *
+
+<a name="Session+getDuration"></a>
+
+### session.getDuration() ⇒ <code>Number</code>
+Gets the session duration in milliseconds (as updated in the database)
+
+**Returns**: <code>Number</code> - The Servoy Client ID associated with the session.  
+
+**Note**: The session duration is updated on each "client ping" which by default is once per minute  
 
 * * *
 
@@ -496,6 +506,17 @@ Gets the most recent time of known session activity (last client ping).
 **Returns**: <code>Date</code> - The date/time of the last session activity (client ping).  
 
 **Note**: If a session is not properly closed, one can compare the last client ping property to the start of the session to determine if the session is abandoned.  
+
+* * *
+
+<a name="Session+getServoyClientID"></a>
+
+### session.getServoyClientID() ⇒ <code>String</code>
+Gets the Servoy Client ID associated with the session (as shown on the Servoy app server admin page).
+
+**Returns**: <code>String</code> - The Servoy Client ID associated with the session.  
+
+**Note**: Multiple user sessions can have the same Servoy Client ID if the client is not closed between different logins (for NG/Web clients this requires complete closing of the browser and not just a tab).  
 
 * * *
 
@@ -1291,16 +1312,6 @@ Gets all active sessions for the application.
 **Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array will all active sessions or an empty array if there are no active sessions.  
 
 **Note**: If users close the application without [logging out](#logout) then their sessions will remain active for a period of time.  
-
-* * *
-
-<a name="getInactiveSessionTimeout"></a>
-
-## getInactiveSessionTimeout() ⇒ <code>Number</code>
-Gets the period of time (in milliseconds) of inactivity after which a user session will be considered abandoned
-
-**Returns**: <code>Number</code> - The inactive session timeout in milliseconds  
-
 
 * * *
 
