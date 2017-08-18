@@ -38,6 +38,9 @@ Tenant will not be deleted if it has users with active sessions.</p>
 <dt><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></dt>
 <dd><p>Gets all active sessions for the application.</p>
 </dd>
+<dt><a href="#getInactiveSessionTimeout">getInactiveSessionTimeout()</a> ⇒ <code>Number</code></dt>
+<dd><p>Gets the period of time (in milliseconds) of inactivity after which a user session will be considered abandoned</p>
+</dd>
 <dt><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></dt>
 <dd><p>Gets a permission by its unique permission name.</p>
 </dd>
@@ -1288,6 +1291,16 @@ Gets all active sessions for the application.
 **Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array will all active sessions or an empty array if there are no active sessions.  
 
 **Note**: If users close the application without [logging out](#logout) then their sessions will remain active for a period of time.  
+
+* * *
+
+<a name="getInactiveSessionTimeout"></a>
+
+## getInactiveSessionTimeout() ⇒ <code>Number</code>
+Gets the period of time (in milliseconds) of inactivity after which a user session will be considered abandoned
+
+**Returns**: <code>Number</code> - The inactive session timeout in milliseconds  
+
 
 * * *
 
