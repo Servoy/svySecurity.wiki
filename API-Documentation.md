@@ -71,6 +71,9 @@ If username is not specified will return the user currently logged in the applic
 <dt><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></dt>
 <dd><p>Gets all users in the system.</p>
 </dd>
+<dt><a href="#getVersion">getVersion()</a> ⇒ <code>String</code></dt>
+<dd><p>Gets the version of this module</p>
+</dd>
 <dt><a href="#login">login(user)</a> ⇒ <code>Boolean</code></dt>
 <dd><p>Logs in the specified user and initializes a new <a href="#Session">Session</a> for it.
 The login request will not be successful if the user account or the parent <a href="#User+getTenant">tenant</a> account <a href="#User+isLocked">is locked</a> and the lock has not <a href="#User+getLockExpiration">expired</a> yet.
@@ -220,7 +223,7 @@ Creating permission objects with the new operator is reserved for internal use o
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;svy_security.permissions&gt;</code> | 
+| record | <code>JSRecord.&lt;permissions&gt;</code> | 
 
 
 * * *
@@ -419,7 +422,7 @@ Creating role objects with the new operator is reserved for internal use only.
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;svy_security.roles&gt;</code> | 
+| record | <code>JSRecord.&lt;roles&gt;</code> | 
 
 
 * * *
@@ -638,7 +641,7 @@ Creating session objects with the new operator is reserved for internal use only
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;svy_security.sessions&gt;</code> | 
+| record | <code>JSRecord.&lt;sessions&gt;</code> | 
 
 
 * * *
@@ -930,7 +933,7 @@ Use [createTenant](#createTenant) to create tenant objects. Creating tenant obje
 
 | Param | Type | Description |
 | --- | --- | --- |
-| record | <code>JSRecord.&lt;svy_security.tenants&gt;</code> | The database record where the tenant account information is stored. |
+| record | <code>JSRecord.&lt;tenants&gt;</code> | The database record where the tenant account information is stored. |
 
 
 * * *
@@ -1247,7 +1250,7 @@ Use [createUser](#Tenant+createUser) to create user objects. Creating user objec
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;svy_security.users&gt;</code> | 
+| record | <code>JSRecord.&lt;users&gt;</code> | 
 
 
 * * *
@@ -1439,6 +1442,16 @@ If username is not specified will return the user currently logged in the applic
 Gets all users in the system.
 
 **Returns**: [<code>Array.&lt;User&gt;</code>](#User) - An array with all users or an empty array if no users are defined.  
+
+
+* * *
+
+<a name="getVersion"></a>
+
+## getVersion() ⇒ <code>String</code>
+Gets the version of this module
+
+**Returns**: <code>String</code> - the version of the module using the format Major.Minor.Revision  
 
 
 * * *
