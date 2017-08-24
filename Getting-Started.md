@@ -2,7 +2,7 @@ The easiest way to get started with svySecurity is to download and import the *.
 
 - the core module **svySecurity**
 - the example solution **svySecurityExample** which provides samples of what the **svySecurity** can do and how it can be used
-- a ready-to-use administration console solution [**svySecurityConsole**](Security-Management-Console.md)  which can be used for handling the security-related administration tasks
+- a ready-to-use administration console solution [**svySecurityConsole**](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)  which can be used for handling the security-related administration tasks
 
 The *.servoy files available for download and import into Servoy Developer come in two "flavors" - for Servoy 8.1x and Servoy 8.2x respectively. Be sure to download the correct file for the Servoy version which you have installed. Servoy 8.14 and later are supported.
 
@@ -17,6 +17,8 @@ The *.servoy files available for download and import into Servoy Developer come 
       * **Servoy Extra Components** (for solutions **svySecurityExample** AND **svySecurityConsole** - you will need to activate each individual solution and add the web package for each solution)
       * **ChartJS** (for solution **svySecurityConsole**)
   
+![Adding missing packages in Servoy 8.1x](images/AddingMissingComponentsInServoy81x.png)
+
 ### Importing the example solution in Servoy 8.2x
 
 1. Create a new workspace.
