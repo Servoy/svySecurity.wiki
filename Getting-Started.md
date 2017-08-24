@@ -28,7 +28,7 @@ The *.servoy files available for download and import into Servoy Developer come 
 5. As part of the solution activation Servoy 8.2 will detect any required web packages and will prompt you to install them automatically. Accept the installs by clicking the button **"Automatic install"** at the prompts.
   
 ### Adding administrator user for access to the Security Management Console
-The solution **svySecurityConsole** requires a standard Servoy security user member of the Administrators group (the same as for accessing the Servoy Application Server admin page). Here are the steps to create one in Servoy Developer:
+The solution **svySecurityConsole** requires a standard Servoy security user member of the built-in Administrators group (the same as for accessing the Servoy Application Server admin page). Here are the steps to create one in Servoy Developer:
 
 1. In Solution Explorer -> Resources open the **User and group security**.
 2. Create a new user, specify a password and save it.
