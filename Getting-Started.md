@@ -30,9 +30,10 @@ The *.servoy files available for download and import into Servoy Developer come 
 ### Adding administrator user for access to the Security Management Console
 The solution **svySecurityConsole** requires a standard Servoy security user member of the built-in Administrators group (the same as for accessing the Servoy Application Server admin page). Here are the steps to create one in Servoy Developer:
 
-1. In Solution Explorer -> Resources open the **User and group security**.
+1. In Solution Explorer -> Resources open the **User and group security** editor.
 2. Create a new user, specify a password and save it.
 3. Add the new user to the built-in **Administrators** group by selecting the **Administrators** group and checking the checkbox of the created user and then save again the changes.
+
 ![Adding administrator user in Servoy Developer](images/AddingAdministratorUserInServoyDeveloper.png)
 
 
@@ -51,3 +52,6 @@ Tenant: **AcmeSol**
 
 
 **Note:** The **svySecurityExample** solution provides on its login page an option to recreate the sample security data. This option will clear all security-related data in the **svy_security** database and will generate again sample tenants, users, roles and historical user session data.
+
+### Permissions in svySecurity
+The **svySecurity** uses the old/standard Servoy security groups as **permissions**. This allows for standard design-time security configuration in Servoy Developer. For this purpose, for every svySecurity permission defined and used in an application, a corresponding standard Servoy security group must be created. These groups/permissions should be created at design-time using the "User and group security" editor in Servoy Developer. The names of the groups must match exactly the permission names. An example of this and its usage can be seen in the **svySecurityExample** solution.
