@@ -27,12 +27,14 @@ The *.servoy files available for download and import into Servoy Developer come 
 4. Import the **svySecurityExample** solution using the file **svySecurityExample_82x.servoy**. On the import dialog be sure to select the option **Allow data model (database) changes** - this will create the necessary tables in the empty databases created above. When prompted to import sample data contained in the import accept the data import. 
 5. As part of the solution activation Servoy 8.2 will detect any required web packages and will prompt you to install them automatically. Accept the installs by clicking the button **"Automatic install"** at the prompts.
   
+### Adding administrator user for access to the Security Management Console
 The solution **svySecurityConsole** requires a standard Servoy security user member of the Administrators group (the same as for accessing the Servoy Application Server admin page). Here are the steps to create one in Servoy Developer:
 
 1. In Solution Explorer -> Resources open the **User and group security**.
 2. Create a new user, specify a password and save it.
 3. Add the new user to the built-in **Administrators** group by selecting the **Administrators** group and checking the checkbox of the created user and then save again the changes.
 
+### Credentials for accessing the Security Example solution
 The **svySecurityExample** solution uses the new tenant and user accounts managed by the **svySecurity**. Several example tenants, users, roles and permissions are included with the data in the import.
 
 Below are the credentials for the sample users for the **svySecurityExample** solution included in the example data:
