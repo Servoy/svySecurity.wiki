@@ -33,6 +33,8 @@ The solution **svySecurityConsole** requires a standard Servoy security user mem
 1. In Solution Explorer -> Resources open the **User and group security**.
 2. Create a new user, specify a password and save it.
 3. Add the new user to the built-in **Administrators** group by selecting the **Administrators** group and checking the checkbox of the created user and then save again the changes.
+![Adding administrator user in Servoy Developer](images/AddingAdministratorUserInServoyDeveloper.png)
+
 
 ### Credentials for accessing the Security Example solution
 The **svySecurityExample** solution uses the new tenant and user accounts managed by the **svySecurity**. Several example tenants, users, roles and permissions are included with the data in the import.
