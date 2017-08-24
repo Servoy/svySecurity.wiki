@@ -36,12 +36,12 @@ The **svySecurityExample** solution uses the new tenant and user accounts manage
 Credentials for users for the **svySecurityExample** included in the example data:
 
 Tenant: **AcmeSol**
------------------------
+
 | User     | Password |
------------------------
+|----------|----------|
 | pat      |  123     |
 | terry    |  123     |
 | visitor1 |  123     |
------------------------
+
 
 The **svySecurityExample** solution provides on its login page an option to recreate the sample security data. This option will clear all security-related data in the **svy_security** database and will generate again sample tenants, users, roles and historical user session data.
