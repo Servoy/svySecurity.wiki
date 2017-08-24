@@ -2,7 +2,7 @@ The easiest way to get started with svySecurity is to download and import the *.
 
 - the core module **svySecurity**
 - the example solution **svySecurityExample** which provides samples of what the **svySecurity** can do and how it can be used
-- a ready-to-use administration console solution **svySecurityConsole** which can be used for handling the security-related administration tasks
+- a ready-to-use administration console solution [**svySecurityConsole**](Security-Management-Console.md)  which can be used for handling the security-related administration tasks
 
 The *.servoy files available for download and import into Servoy Developer come in two "flavors" - for Servoy 8.1x and Servoy 8.2x respectively. Be sure to download the correct file for the Servoy version which you have installed. Servoy 8.14 and later are supported.
 
@@ -28,12 +28,12 @@ The *.servoy files available for download and import into Servoy Developer come 
 The solution **svySecurityConsole** requires a standard Servoy security user member of the Administrators group (the same as for accessing the Servoy Application Server admin page). Here are the steps to create one in Servoy Developer:
 
 1. In Solution Explorer -> Resources open the **User and group security**.
-2  Create a new user, specify a password and save it.
+2. Create a new user, specify a password and save it.
 3. Add the new user to the built-in **Administrators** group by selecting the **Administrators** group and checking the checkbox of the created user and then save again the changes.
 
 The **svySecurityExample** solution uses the new tenant and user accounts managed by the **svySecurity**. Several example tenants, users, roles and permissions are included with the data in the import.
 
-Credentials for users for the **svySecurityExample** included in the example data:
+Below are the credentials for the sample users for the **svySecurityExample** solution included in the example data:
 
 Tenant: **AcmeSol**
 
