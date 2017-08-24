@@ -6,5 +6,7 @@ The module is designed to provide a complete security-related functionality requ
 Additional information can be found here:
 
 [Getting Started](https://github.com/Servoy/svySecurity/wiki/Getting-Started)
+
 [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
+
 [Security Management Console](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
