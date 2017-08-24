@@ -54,7 +54,7 @@ Tenant: **AcmeSol**
 **Note:** The **svySecurityExample** solution provides on its login page an option to recreate the sample security data. This option will clear all security-related data in the **svy_security** database and will generate again sample tenants, users, roles and historical user session data.
 
 ### Permissions in svySecurity
-The **svySecurity** uses the old/standard Servoy security groups as **permissions**. This allows for standard design-time security configuration in Servoy Developer. For this purpose, for every svySecurity permission defined and used in an application, a corresponding standard Servoy security group must be created. These groups/permissions should be created at design-time using the "User and group security" editor in Servoy Developer. The names of the groups must match exactly the permission names. An example of this and its usage can be seen in the **svySecurityExample** solution.
+The **svySecurity** uses the classic/standard Servoy security groups as **permissions**. This allows for standard design-time security configuration in Servoy Developer. For this purpose, for every svySecurity permission defined and used in an application, a corresponding standard Servoy security group must be created. These groups/permissions should be created at design-time using the "User and group security" editor in Servoy Developer. The names of the groups must match exactly the permission names. An example of this and its usage can be seen in the **svySecurityExample** solution.
 
 ![Security groups and permissions - 1](images/SecurityGroupsAndPermissions-1.png)
 ![Security groups and permissions - 2](images/SecurityGroupsAndPermissions-2.png)
