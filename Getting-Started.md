@@ -11,8 +11,8 @@ The *.servoy files available for download and import into Servoy Developer come 
 1. Create a new workspace.
 2. Create a new empty database **svy_security**.
 3. Create new empty database **example_data**.
-4. Import the **svySecurityExample** solution using the file **svySecurityExample_81x.servoy**.
-5. In Web Package Manager add the following components for the respective solutions:
+4. Import the **svySecurityExample** solution using the file **svySecurityExample_81x.servoy**. On the import dialog be sure to select the option **Allow data model (database) changes** - this will create the necessary tables in the empty databases created above. When prompted to import sample data contained in the import accept the data import.
+5. After the import is finished, activate the solution **svySecurityExample** and open the **Web Package Manager** then add the following components for the respective solutions:
       * **Google Maps** (for solution **svySecurityConsole**)
       * **Servoy Extra Components** (for solutions **svySecurityExample** AND **svySecurityConsole** - you will need to activate each individual solution and add the web package for each solution)
       * **ChartJS** (for solution **svySecurityConsole**)
@@ -22,7 +22,7 @@ The *.servoy files available for download and import into Servoy Developer come 
 1. Create a new workspace.
 2. Create a new empty database **svy_security**.
 3. Create a new empty database **example_data**.
-4. Import the **svySecurityExample** solution using the file **svySecurityExample_82x.servoy**.  
+4. Import the **svySecurityExample** solution using the file **svySecurityExample_82x.servoy**. On the import dialog be sure to select the option **Allow data model (database) changes** - this will create the necessary tables in the empty databases created above. When prompted to import sample data contained in the import accept the data import. 
 5. As part of the solution activation Servoy 8.2 will detect any required web packages and will prompt you to install them automatically. Accept the installs by clicking the button **"Automatic install"** at the prompts.
   
 The solution **svySecurityConsole** requires a standard Servoy security user member of the Administrators group (the same as for accessing the Servoy Application Server admin page). Here are the steps to create one in Servoy Developer:
@@ -44,4 +44,4 @@ Tenant: **AcmeSol**
 | visitor1 |  123     |
 
 
-The **svySecurityExample** solution provides on its login page an option to recreate the sample security data. This option will clear all security-related data in the **svy_security** database and will generate again sample tenants, users, roles and historical user session data.
+**Note:** The **svySecurityExample** solution provides on its login page an option to recreate the sample security data. This option will clear all security-related data in the **svy_security** database and will generate again sample tenants, users, roles and historical user session data.
