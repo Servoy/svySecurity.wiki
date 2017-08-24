@@ -1,4 +1,4 @@
-The easiest way to get started with svySecurity is to download and import the *.servoy file of the example solution svySecurityExample. It includes everything needed to get you going:
+The easiest way to get started with **svySecurity** is to download and import the *.servoy file of the example solution **svySecurityExample**. It includes everything needed to get you going:
 
 - the core module **svySecurity**
 - the example solution **svySecurityExample** which provides samples of what the **svySecurity** can do and how it can be used
