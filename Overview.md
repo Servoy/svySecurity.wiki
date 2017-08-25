@@ -27,3 +27,6 @@ The svySecurity module provides several options for user authentication:
 * **third-party authentication** - it is possible to use third-party systems for authenticating users (for example, using Facebook, LinkedIn or Google). In this case the svySecurity will not be performing the actual user authentication but will only provide the user context for the application.
 
 To help developers with the common user-authentication tasks the svySecurity includes a base login form which provides all the necessary functionality. Developers only need to extend it and provide the UI to get a fully functional login page. The provided example solution **svySecurityExample** has a reference implementation of such a login page with user/password authentication and resetting forgotten password functionality.
+
+### Security Administration
+The API of the svySecurity module provides all the necessary features for implementing robust security management and administration. The provided example solution **svySecurityExample** includes samples with reference implementation of most security administration tasks. In addition, the svySecurity includes a ready-to-use Security Management Console which provides out of the box options for managing tenant and user accounts, security configuration, usage statistics and more.
