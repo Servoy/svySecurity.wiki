@@ -33,6 +33,10 @@ The API of the svySecurity module provides all the necessary features for implem
 
 ### Securing Your Application
 One of the main goals of the svySecurity module is to help developers secure their applications. With the svySecurity module developers can quickly and easily add to their applications robust security features. This can be achieved using the following options:
-* Applying security configuration at design time
-* Performing run-time security checks
-Both options can be used independently or in combination to achieve the desired results.
+* Applying security configuration at design time - this involves configuring the security settings of form UI elements and tables at design-time using the Security tab of the form and table editors.
+* Performing run-time security checks - this involves using the svySecurity API in your code to check the security permissions of the current user and modify the application behavior and/or UI accordingly.
+
+Both options can be used independently or in combination to achieve the required results for your applicaiton.
+
+### Permissions in svySecurity and their relation to the classic Servoy Security Groups
+In order to support design-time security configurations the svySecurity "maps" the **permissions** to the classic Servoy **security groups**. This requires developers to create in Servoy Developer a classic security group for each permission which they want to have in the application. The security group names must **match exactly** the names of the permissions. In essence, the classic security groups are used only as permission placeholders so they can be exposed to the form and table editors and no further classic user and group assignment is needed neither in Servoy Developer nor in the Servoy Application Server Admin Page. The only exception to this is related to the svySecurity Security Management Console - it can be accessed only by Servoy Application Server administrators (classic Servoy security users which are members of the built-in classic Servoy security group Administrators).
