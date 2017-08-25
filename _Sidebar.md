@@ -1,9 +1,9 @@
-### [**Home**](https://github.com/Servoy/svySecurity/wiki/Home)
+#### [Home](https://github.com/Servoy/svySecurity/wiki/Home)
 
-### [**Overview**](https://github.com/Servoy/svySecurity/wiki/Overview)
+#### [Overview](https://github.com/Servoy/svySecurity/wiki/Overview)
 
-### [**Getting Started**](https://github.com/Servoy/svySecurity/wiki/Getting-Started)
+#### [Getting Started](https://github.com/Servoy/svySecurity/wiki/Getting-Started)
 
-### [**Security Management Console**](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
+#### [Security Management Console](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
 
-### [**API Documentation**](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
+#### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
