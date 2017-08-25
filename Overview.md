@@ -30,3 +30,9 @@ To help developers with the common user-authentication tasks the svySecurity inc
 
 ### Security Administration
 The API of the svySecurity module provides all the necessary features for implementing robust security management and administration - from creating tenants and users to configuring permissions and user-role membership. The provided example solution **svySecurityExample** includes samples with reference implementation of most security administration tasks. In addition, the svySecurity includes a ready-to-use [**Security Management Console**](Security-Management-Console) which provides out of the box options for managing tenant and user accounts, security configuration, usage statistics and more.
+
+### Securing Your Application
+One of the main goals of the svySecurity module is to help developers secure their applications. With the svySecurity module developers can quickly and easily add to their applications robust security features. This can be achieved using the following options:
+* Applying security configuration at design time
+* Performing run-time security checks
+Both options can be used independently or in combination to achieve the desired results.
