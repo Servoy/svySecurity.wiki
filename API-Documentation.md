@@ -662,6 +662,7 @@ Tenant account which is used to segregate all data. [Users](#User) and [Roles](#
 
 * [Tenant](#Tenant)
     * [.createRole(name)](#Tenant+createRole) ⇒ [<code>Role</code>](#Role)
+    * [.createSlave(name)](#Tenant+createSlave) ⇒ [<code>Tenant</code>](#Tenant)
     * [.createUser(userName, [password])](#Tenant+createUser) ⇒ [<code>User</code>](#User)
     * [.deleteRole(role)](#Tenant+deleteRole) ⇒ [<code>Tenant</code>](#Tenant)
     * [.deleteUser(user)](#Tenant+deleteUser) ⇒ <code>Boolean</code>
@@ -702,6 +703,27 @@ Creates a role associated with this tenant using the specified role name.
 
 
 * * *
+
+<a name="Tenant+createSlave"></a>
+
+### tenant.createSlave(name) ⇒ [<code>Tenant</code>](#Tenant)
+Creates a slave of this tenant with the given name.
+Modifications to roles and permissions of this tenant will be propagated to all of its slaves.
+
+**Returns**: [<code>Tenant</code>](#Tenant) - The Tenant which was created.  
+**Throws**:
+
+- <code>String</code> If the tenant name is not unique.
+
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>String</code> | The name of the tenant. Must be unique and no longer than 50 characters. |
+
+
+* * *
+
 
 <a name="Tenant+createUser"></a>
 
