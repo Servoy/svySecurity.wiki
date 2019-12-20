@@ -1,0 +1,1 @@
+The svyProperties module can be used as standalone independently from the svySecurity module
