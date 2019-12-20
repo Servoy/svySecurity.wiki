@@ -21,6 +21,13 @@
 ## Functions
 
 <dl>
+<dt><a href="#cloneTenant">cloneTenant(tenantToClone, name, makeSlave)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
+<dd><p>Creates and returns a new tenant with the specified name as a clone of the given tenant.
+The names of tenants must be unique in the system.
+The cloned tenant has the same roles and role permissions as the original.
+When makeSlave is true, the newly created clone will be a slave of the tenant to clone,
+inheriting all role / permission changes made to the master.</p>
+</dd>
 <dt><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></dt>
 <dd><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
 Tokens may be used only once to identify a user.
