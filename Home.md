@@ -13,3 +13,10 @@ Additional information can be found here:
 
 [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
 
+
+### Welcome to the **svyProperties** wiki!
+
+This wiki provides comprehensive documentation to using the **svyProperties** module. 
+The module is designed to provide a persistent storage for properties (key-value), multi-tenant and multi-user capable, required by all modern business applications in an easy to learn and use format.
+
+[svyProperties](https://github.com/Servoy/svySecurity/wiki/svyProperties)
