@@ -30,7 +30,7 @@ API Structure:
 
 ### How svyProperties knows about my user/tenant name ?
 
-If you are using svyProperties in conjunction with svySecurity (v1.3.0 or higher) there is nothing you have to do. Everything is already 
+If you are using svyProperties in conjunction with svySecurity (v1.3.0 or higher) there is nothing you have to do. Everything is already taken care by the svySecurity module.
 
 If you are not using svySecurity (v.1.3.0 or higher) instead you must tell the svyProperties module which are the user and tenant (if any) the user has logged with.
 Use the svyProperties API _setUserName_ to let svyProperties know which is the unique user name (or ID) and tenant name (or ID) during the initialization of your application.
