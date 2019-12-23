@@ -22,7 +22,7 @@
 
 <dl>
 <dt><a href="#cloneTenant">cloneTenant(tenantToClone, name, makeSlave)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
-<dd><p>_(since v1.3.0)_ Creates and returns a new tenant with the specified name as a clone of the given tenant.
+<dd><p>__(since v1.3.0)__ Creates and returns a new tenant with the specified name as a clone of the given tenant.
 The names of tenants must be unique in the system.
 The cloned tenant has the same roles and role permissions as the original.
 When makeSlave is true, the newly created clone will be a slave of the tenant to clone,
@@ -707,7 +707,7 @@ Creates a role associated with this tenant using the specified role name.
 <a name="Tenant+createSlave"></a>
 
 ### tenant.createSlave(name) ⇒ [<code>Tenant</code>](#Tenant)
-_(since v1.3.0)_ Creates a slave of this tenant with the given name.
+__(since v1.3.0)__ Creates a slave of this tenant with the given name.
 Modifications to roles and permissions of this tenant will be propagated to all of its slaves.
 
 **Returns**: [<code>Tenant</code>](#Tenant) - The Tenant which was created.  
