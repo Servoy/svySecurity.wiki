@@ -8,8 +8,10 @@
 
 #### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
 
-
 ***
 
+#### [svySecurityUX](https://github.com/Servoy/svySecurity/wiki/svySecurityUX)
+
+***
 
 #### [svyProperties](https://github.com/Servoy/svySecurity/wiki/svyProperties)
