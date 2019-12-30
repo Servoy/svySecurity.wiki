@@ -73,6 +73,8 @@ The User template offers an overview for any User of the logged tenant:
 
 Include the module svySecurityUX as module of your solution. Security administration templates are available as Servoy forms within the svySecurityUX module.
 
+Is recommended to use the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.action?pageId=31752222) to obtain a pleasant look&feel out-of-the-box which can be easily customized to suite your own style and colors.
+
 ### (Optional) Login Form
 
 * Create your own login form duplicating the **svyLoginUX** form
@@ -83,4 +85,74 @@ Include the module svySecurityUX as module of your solution. Security administra
 
 ![Set solution's login form](https://content.screencast.com/users/paronne/folders/Jing/media/4cc9f1c8-2026-4bbd-a639-c82592c26818/2019-12-30_1412.png)
 
-![Change logo](https://content.screencast.com/users/paronne/folders/Jing/media/3d7c4057-bf34-460d-842c-b8b91ad650a5/2019-12-30_1408.png)
+![Change logo](https://content.screencast.com/users/paronne/folders/Jing/media/cb506339-42ef-4511-b175-be08394213e2/2019-12-30_1414.png)
+
+### Navigate to the Security Templates
+
+Security templates are available as forms within the svySecurityUX module. The available templates are listed in the enum __scopes.svyNavigationUX.SVY_SECURITY_UX__
+
+```
+var SVY_SECURITY_UX = {
+	TENANT: "svySecurityUXTenant",
+	TENANT_ROLES: "svySecurityUXTenantRolesContainer",
+	TENANT_USERS: "svySecurityUXTenantUsersContainer",
+	USER: "svySecurityUXUser"
+}
+```
+
+To access the security templates within your solution is as simple as showing a Servoy form. They can be used within any navigation system; will be up to you to decide how the user can navigate to the Security templates. You will also be responsible to define access control permission if you want to restrict their access only to certain users.
+
+If you make use of the [svyNavigation](https://github.com/Servoy/svyNavigation/wiki) module already the templates can be seamlessly plugged in your navigation menu. 
+
+### Example
+
+Assuming you are using the [sidenav](https://github.com/Servoy/servoy-extra-components/wiki/Sidenav) menu with [svyNavigation](https://github.com/Servoy/svyNavigation/wiki) module you can simply list the security template as menu items of your sidenav.
+
+```
+function loadMenuItems() {
+ 	var menuItems = [];
+	
+        // your home screen
+	/** @type {CustomType<servoyextra-sidenav.MenuItem>} */
+	var menuItem = new Object();
+	menuItem.id = "yourFormName";
+	menuItem.iconStyleClass = "fa fa-home";
+	menuItem.text = "Home";
+	menuItems.push(menuItem);
+	
+	// tenant's security menu item
+	/** @type {CustomType<servoyextra-sidenav.MenuItem>} */
+	var secMenuItem = new Object();
+	secMenuItem.id = scopes.svySecurityUX.SVY_SECURITY_UX.TENANT;
+	secMenuItem.iconStyleClass = "fas fa-shield-alt";
+	secMenuItem.text = "Security";
+	menuItems.push(secMenuItem);
+	
+	// users menu item
+	/** @type {CustomType<servoyextra-sidenav.MenuItem>} */
+	var secUsersItem = new Object();
+	secUsersItem.id = scopes.svySecurityUX.SVY_SECURITY_UX.TENANT_USERS;
+	secUsersItem.iconStyleClass = "fas fa-users"
+	secUsersItem.text = "Users"
+	
+	// roles menu item
+	/** @type {CustomType<servoyextra-sidenav.MenuItem>} */
+	var secRolesItem = new Object();
+	secRolesItem.id = scopes.svySecurityUX.SVY_SECURITY_UX.TENANT_ROLES;
+	secRolesItem.iconStyleClass = "fas fa-key"
+	secRolesItem.text = "Roles"
+
+	// security submenu
+	secMenuItem.menuItems = [secUsersItem, secRolesItem];
+	
+	return menuItems;
+}
+```
+
+### Navigation within security templates
+
+There are pre-defined actions to navigate across the security templates (e.g. "View Roles", "View Users", "Edit User, "Back"..). Each navigation action will trigger a Navigation Event; if you already make use of the [svyNavigation](https://github.com/Servoy/svyNavigation/wiki) module, the navigation template will handle the navigation for your.
+
+If you don't use the svyNavigation module but instead you have implemented your custom navigation you can decide either to
+* A: subscribe for the Navigation Event and handle it on your own
+* B: extend the template form and override the navigation action with your own implementation
