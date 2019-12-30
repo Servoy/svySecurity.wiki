@@ -25,8 +25,11 @@ You may extend the form and set your own logo and your own background image in t
 
 ![Roles Template](https://content.screencast.com/users/paronne/folders/Jing/media/5014f32d-f5b9-4b48-8974-0b242653dbe0/2019-12-30_1237.png)
 
+### Users Template
 
 ![Users Template](https://content.screencast.com/users/paronne/folders/Jing/media/fc500820-6897-4cc6-bdae-2f38513c98f7/2019-12-30_1236.png)
+
+### User Template
 
 ![User Template](https://content.screencast.com/users/paronne/folders/Jing/media/d4c325ac-0da2-44c4-a073-330a25359a0b/2019-12-30_1236.png)
 
