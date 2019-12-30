@@ -93,12 +93,60 @@ Is recommended to use the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.
 * Create your own login form duplicating the **svyLoginUX** form
 * Set the newly created form as loginForm in the properties of your solution (make sure also the check mustAuthenticate is flagged)
 * (Optional) change the Servoy logo with your own logo in the newly created form by setting the image media of the _logo_ element (can select any image from the media folder of your solution).
+* (Optional) custom messages for login errors
 
 ![Create Login Form](https://content.screencast.com/users/paronne/folders/Jing/media/b3de48b2-a63c-4b98-9c79-77034ea19b3a/2019-12-30_1406.png)
 
 ![Set solution's login form](https://content.screencast.com/users/paronne/folders/Jing/media/4cc9f1c8-2026-4bbd-a639-c82592c26818/2019-12-30_1412.png)
 
 ![Change logo](https://content.screencast.com/users/paronne/folders/Jing/media/cb506339-42ef-4511-b175-be08394213e2/2019-12-30_1414.png)
+
+You can show custom messages to the user instead of the default login errors by overriding the method _onLoginError_ of your login form
+
+```
+function onLoginError(error) {
+
+	var errorTxt;
+	switch (error) {
+	case ERROR_CODES.INSUFFICIENT_PERMISSIONS:
+		errorTxt = "The User does not have any permission; login is denied";
+		break;
+	case ERROR_CODES.LOCKED_TENANT:
+		errorTxt = "The Tenant is locked";
+		break;
+	case ERROR_CODES.LOCKED_USER:
+		errorTxt = "The User is locked";
+		break;
+	case ERROR_CODES.PASSWORD_MISMATCH:
+		errorTxt = "The entered password is not correct";
+		break;
+	case ERROR_CODES.PASSWORD_NOT_SPECIFIED:
+		errorTxt = "Please enter the User's password";
+		break;
+	case ERROR_CODES.TENANT_NOT_FOUND:
+		errorTxt = "Tenant not found";
+		break;
+	case ERROR_CODES.TENANT_NOT_SPECIFIED:
+		errorTxt = "Please enter the Tenant";
+		break;
+	case ERROR_CODES.USER_NOT_FOUND:
+		errorTxt = "User not found";
+		break;
+	case ERROR_CODES.USER_NOT_SPECIFIED:
+		errorTxt = "Please enter the User";
+		break;
+	default:
+		errorTxt = error
+		break;
+	}
+
+	elements.errorMsg.text = errorTxt;
+	elements.errorMsg.visible = true;
+}
+```
+
+```
+```
 
 ### SecurityUX and Navigation
 
