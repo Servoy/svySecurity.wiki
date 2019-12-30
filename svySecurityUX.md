@@ -75,8 +75,12 @@ Include the module svySecurityUX as module of your solution. Security administra
 
 ### (Optional) Login Form
 
-* Create your own login form extending the **svyLoginUX** form
+* Create your own login form duplicating the **svyLoginUX** form
 * Set the newly created form as loginForm in the properties of your solution (make sure also the check mustAuthenticate is flagged)
-* (Optional) change the Servoy logo with your own logo in the newly created form
+* (Optional) change the Servoy logo with your own logo in the newly created form by setting the image media of the _logo_ element (can select any image from the media folder of your solution).
 
-[!Create Login Form](https://content.screencast.com/users/paronne/folders/Jing/media/dfa3a179-6be9-4b79-8659-935709757bcf/2019-12-30_1327.png)
+![Create Login Form](https://content.screencast.com/users/paronne/folders/Jing/media/b3de48b2-a63c-4b98-9c79-77034ea19b3a/2019-12-30_1406.png)
+
+![Set solution's login form](https://content.screencast.com/users/paronne/folders/Jing/media/4cc9f1c8-2026-4bbd-a639-c82592c26818/2019-12-30_1412.png)
+
+![Change logo](https://content.screencast.com/users/paronne/folders/Jing/media/3d7c4057-bf34-460d-842c-b8b91ad650a5/2019-12-30_1408.png)
