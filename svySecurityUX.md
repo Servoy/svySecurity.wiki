@@ -28,8 +28,8 @@ You may extend the form and set your own logo and your own background image in t
 The tenant template form offers an overview of the logged tenant with the following functionalities:
 
 * Tenant's summary info
-* list all existing Roles
-* list all existing Users
+* List all existing Roles
+* List all existing Users
 * Navigate to the tenant's Roles and Users
 * Lock/Unlock the tenant
 * Edit tenant's display name
@@ -73,7 +73,7 @@ The User template offers an overview for any User of the logged tenant:
 
 Include the module svySecurityUX as module of your solution. Security administration templates are available as Servoy forms within the svySecurityUX module.
 
-Is recommended to use the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.action?pageId=31752222) to obtain a pleasant look&feel out-of-the-box which can be easily customized to suite your own style and colors.
+Is recommended to use the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.action?pageId=31752222) to obtain a pleasant look&feel which can be easily customized to suite your own style and colors.
 
 ### (Optional) Login Form
 
