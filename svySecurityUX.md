@@ -1,5 +1,18 @@
 Welcome to svySecurityUX!
 
+* [Security UX Templates](#security-ux-templates)
+   - [Login Template](#login-template)
+   - [Tenant Template](#tenant-template)
+   - [Roles Template](#roles-template)
+   - [Users Template](#users-template)
+   - [User Template](#user-template)
+* [Getting Started](#getting-started)
+   - [Login Form](#optional-login-form)
+   - [SecurityUX and Navigation](#securityux-and-navigation)
+   - [Navigation Actions](#navigation-actions)
+   - [After User Create Event](#after-user-create-event)
+
+
 The svySecurityUX module provides out of the box intuitive templates (served as Servoy forms) for the logged tenant's security-related administration tasks, such as managing users and roles, along with some useful summary and usage statistics.
 
 # Security UX Templates
@@ -194,7 +207,7 @@ function onNavigation(event) {
 
 #### B: You can extend the security templates forms and override the action click which trigger the navigation in your extended form. Note when you extend the template forms you will probably navigate to your own forms instead of using the default templates defined in the enum _scopes.svyNavigationUX.SVY_SECURITY_UX_.
 
-### On User Create
+### After User Create Event
 
 Anytime a user is created using the templates, you may like to perform some custom actions, for example "Send a registration email to the newly created User" or "Set a default password for the newly created User".
 
