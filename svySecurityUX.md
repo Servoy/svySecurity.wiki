@@ -145,9 +145,6 @@ function onLoginError(error) {
 }
 ```
 
-```
-```
-
 ### SecurityUX and Navigation
 
 Security templates are available as forms within the svySecurityUX module. The available templates are listed in the enum __scopes.svyNavigationUX.SVY_SECURITY_UX__
