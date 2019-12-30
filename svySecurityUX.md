@@ -170,7 +170,7 @@ If you don't use the svyNavigation module but instead you have implemented your 
 * A: subscribe for the Navigation Event and handle it on your own
 * B: extend the template form and override the navigation action with your own implementation
 
-#### A: Use the svyNavigation API to subscribe to the Navigation Event triggered by the security templates actions. When a navigation event is triggered handle the navigation by showing the target form and (if any) load in the target form the data to be shown.
+**A:** Use the svyNavigation API to subscribe to the Navigation Event triggered by the security templates actions. When a navigation event is triggered handle the navigation by showing the target form and (if any) load in the target form the data to be shown.
 
 ```
 function onSolutionOpen(arg, queryParams) {
@@ -205,7 +205,7 @@ function onNavigation(event) {
 
 ```
 
-#### B: You can extend the security templates forms and override the action click which trigger the navigation in your extended form. Note when you extend the template forms you will probably navigate to your own forms instead of using the default templates defined in the enum _scopes.svyNavigationUX.SVY_SECURITY_UX_.
+**B:** You can extend the security templates forms and override the action click which trigger the navigation in your extended form. Note when you extend the template forms you will probably navigate to your own forms instead of using the default templates defined in the enum _scopes.svyNavigationUX.SVY_SECURITY_UX_.
 
 ### After User Create Event
 
