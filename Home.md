@@ -14,6 +14,12 @@ Additional information can be found here:
 [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
 
 
+### Welcome to the **svySecurityUX** wiki!
+
+The svySecurityUX module provides out of the box intuitive templates for the logged senant's security-related administration tasks, such as managing users and roles, along with some useful summary and usage statistics.
+
+[svySecurityUX](https://github.com/Servoy/svySecurity/wiki/svySecurityUX)
+
 ### Welcome to the **svyProperties** wiki!
 
 This wiki provides comprehensive documentation to using the **svyProperties** module. 
