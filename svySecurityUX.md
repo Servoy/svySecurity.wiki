@@ -1,12 +1,12 @@
 Welcome to svySecurityUX!
 
-* [Security UX Templates](#security-ux-templates)
+* [**Security UX Templates**](#security-ux-templates)
    - [Login Template](#login-template)
    - [Tenant Template](#tenant-template)
    - [Roles Template](#roles-template)
    - [Users Template](#users-template)
    - [User Template](#user-template)
-* [Getting Started](#getting-started)
+* [**Getting Started**](#getting-started)
    - [Login Form](#optional-login-form)
    - [SecurityUX and Navigation](#securityux-and-navigation)
    - [Navigation Actions](#navigation-actions)
