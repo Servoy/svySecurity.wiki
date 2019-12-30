@@ -30,15 +30,15 @@ The tenant template form offers an overview of the logged tenant with the follow
 * Tenant's summary info
 * list all existing Roles
 * list all existing Users
-* Navigate to the Tenant's Roles and Users
-* Lock the tenant
+* Navigate to the tenant's Roles and Users
+* Lock/Unlock the tenant
 * Edit tenant's display name
 
 ![Tenant Template](https://content.screencast.com/users/paronne/folders/Jing/media/684fc87b-2bc0-4e25-b08a-ffddd0b28540/2019-12-30_1237.png)
 
 ### Roles Template
 
-The Role template allows to administer the logged tenant's Roles:
+The Role template allows to administer all Roles of the logged tenant:
 
 * Create Roles
 * Remove Roles
@@ -48,7 +48,7 @@ The Role template allows to administer the logged tenant's Roles:
 
 ### Users Template
 
-The User template allows to administer the logged tenant's User:
+The Users template allows to administer all Users of the logged tenant:
 
 * Create User
 * Remove User
@@ -58,9 +58,25 @@ The User template allows to administer the logged tenant's User:
 
 ### User Template
 
+The User template offers an overview for any User of the logged tenant:
+
+* User summary info
+* Edit display name
+* Edit email
+* Lock/Unlock user
+* Reset password
+* List assigned roles
 
 ![User Template](https://content.screencast.com/users/paronne/folders/Jing/media/d4c325ac-0da2-44c4-a073-330a25359a0b/2019-12-30_1236.png)
 
 # Getting Started
 
+Include the module svySecurityUX as module of your solution. Security administration templates are available as Servoy forms within the svySecurityUX module.
 
+### (Optional) Login Form
+
+* Create your own login form extending the **svyLoginUX** form
+* Set the newly created form as loginForm in the properties of your solution (make sure also the check mustAuthenticate is flagged)
+* (Optional) change the Servoy logo with your own logo in the newly created form
+
+[!Create Login Form](https://content.screencast.com/users/paronne/folders/Jing/media/dfa3a179-6be9-4b79-8659-935709757bcf/2019-12-30_1327.png)
