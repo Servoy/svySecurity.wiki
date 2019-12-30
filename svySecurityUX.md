@@ -87,7 +87,7 @@ Is recommended to use the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.
 
 ![Change logo](https://content.screencast.com/users/paronne/folders/Jing/media/cb506339-42ef-4511-b175-be08394213e2/2019-12-30_1414.png)
 
-### Navigate to the Security Templates
+### SecurityUX and Navigation
 
 Security templates are available as forms within the svySecurityUX module. The available templates are listed in the enum __scopes.svyNavigationUX.SVY_SECURITY_UX__
 
@@ -149,10 +149,68 @@ function loadMenuItems() {
 }
 ```
 
-### Navigation within security templates
+### Navigation Actions
 
-There are pre-defined actions to navigate across the security templates (e.g. "View Roles", "View Users", "Edit User, "Back"..). Each navigation action will trigger a Navigation Event; if you already make use of the [svyNavigation](https://github.com/Servoy/svyNavigation/wiki) module, the navigation template will handle the navigation for your.
+Within the templates there are pre-defined actions to navigate across the security templates (e.g. "View Roles", "View Users", "Edit User, "Back"..). Each navigation action will trigger a Navigation Event; if you already make use of the [svyNavigation](https://github.com/Servoy/svyNavigation/wiki) module, the navigation template will handle the navigation for you.
 
 If you don't use the svyNavigation module but instead you have implemented your custom navigation you can decide either to
 * A: subscribe for the Navigation Event and handle it on your own
 * B: extend the template form and override the navigation action with your own implementation
+
+#### A: Use the svyNavigation API to subscribe to the Navigation Event triggered by the security templates actions. When a navigation event is triggered handle the navigation by showing the target form and (if any) load in the target form the data to be shown.
+
+```
+function onSolutionOpen(arg, queryParams) {
+	
+	// subscribe for navigation events
+	scopes.svyNavigation.addNavigationListener(onNavigation);
+}
+
+function onNavigation(event) {
+	
+	// handle AFTER_OPEN events
+	if (event.getEventType() === scopes.svyNavigation.NAVIGATION_EVENT.AFTER_OPEN) {
+		
+		// get the name of the form to be shown
+		var item = event.getNavigationItem();
+		var form = forms[item.getFormName()];
+		
+		// load data to show
+		var data = event.getDataToShow();
+		if (data && data instanceof JSRecord) {
+			// if passed data is a record
+			scopes.svyDataUtils.loadRecords(form.foundset, data.getPKs());
+		} else if (data) {
+			// else default to loadRecords(*)
+			form.foundset.loadRecords(data);
+		}
+			
+		// show the form
+		application.showForm(form)
+	}
+}
+
+```
+
+#### B: You can extend the security templates forms and override the action click which trigger the navigation in your extended form. Note when you extend the template forms you will probably navigate to your own forms instead of using the default templates defined in the enum _scopes.svyNavigationUX.SVY_SECURITY_UX_.
+
+### On User Create
+
+Anytime a user is created using the templates, you may like to perform some custom actions, for example "Send a registration email to the newly created User" or "Set a default password for the newly created User".
+
+You can subscribe to the User Created Event using the svySecurityUX API addAfterUserCreateListener
+
+```
+function onSolutionOpen(arg, queryParams) {
+	// run onAfterUserCreate when a user is created from the svySecurityUX templates
+	scopes.svySecurityUX.addAfterUserCreateListener(onAfterUserCreate);
+}
+
+function onAfterUserCreate(userName, tenantName) {
+	var user = scopes.svySecurity.getUser(userName, tenantName);
+	user.setPassword("0000");
+	if (scopes.myScope.sendRegistrationEmail(user)) {
+		plugins.webnotificationsToastr.success("An invitation email has been sent to the new user " + userName, "Invitation sent");
+	}
+}
+```
