@@ -9,7 +9,7 @@ Note that the provided templates (except for the login form) are relative to the
 Below are listed the offered templates of the svySecurityUX module; each template is a Servoy's forms which can be used as-is within your own solution or can be customized by extending the template form or duplicate it. 
 Note once you extend or duplicate the form you will be responsible to update and maintain your own form adjusting it to possible changes of future releases.
 
-**Custom Look & Feel**:  the look&feel of the provided templates can be easily customized using the [Servoy Theme].(https://wiki.servoy.com/pages/viewpage.action?pageId=31752222)
+**Custom Look & Feel**:  the look&feel of the provided templates can be easily customized using the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.action?pageId=31752222)
 
 ### Login Template
 
