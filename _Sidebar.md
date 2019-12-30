@@ -7,3 +7,9 @@
 #### [Security Management Console](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
 
 #### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
+
+
+***
+
+
+#### [svyProperties](https://github.com/Servoy/svySecurity/wiki/svyProperties)
