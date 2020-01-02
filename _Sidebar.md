@@ -16,4 +16,4 @@
 
 #### [svyProperties](https://github.com/Servoy/svySecurity/wiki/svyProperties)
 
-#### [svyProperties API Documentation](https://github.com/Servoy/svySecurity/wiki/svyProperties-API-Documentation)
+#### [API Doc svyProperties](https://github.com/Servoy/svySecurity/wiki/svyProperties-API-Documentation)
