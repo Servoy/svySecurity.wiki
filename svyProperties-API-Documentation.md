@@ -96,7 +96,6 @@ When svySecurity is used, this is called automatically after login</p>
     * [.getUserName()](#Property+getUserName) ⇒ <code>String</code>
     * [.setDisplayName()](#Property+setDisplayName) ⇒ [<code>Property</code>](#Property)
     * [.setPropertyValue(propertyValue)](#Property+setPropertyValue) ⇒ [<code>Property</code>](#Property)
-    * [.record](#Property+record) : <code>[ &#x27;JSRecord&#x27; ].&lt;svy\_properties&gt;</code>
     * [new Property(record)](#new_Property_new)
 
 
@@ -188,13 +187,6 @@ Sets the property value for this property.
 
 * * *
 
-<a name="Property+record"></a>
-
-### property.record : <code>[ &#x27;JSRecord&#x27; ].&lt;svy\_properties&gt;</code>
-
-
-* * *
-
 <a name="new_Property_new"></a>
 
 ### new Property(record)
@@ -245,33 +237,6 @@ Immediately and permanently deletes the specified property.
 | Param | Type | Description |
 | --- | --- | --- |
 | property | [<code>Property</code>](#Property) \| <code>UUID</code> \| <code>String</code> | The property object or the UUID (UUID or UUID as String) of the property to delete. |
-
-
-* [deleteProperty(property)](#deleteProperty) ⇒ <code>Boolean</code>
-    * [~prop](#deleteProperty..prop) : [<code>Property</code>](#Property)
-    * [~propertyString](#deleteProperty..propertyString) : <code>String</code>
-    * [~propertyUUID](#deleteProperty..propertyUUID) : <code>UUID</code>
-
-
-* * *
-
-<a name="deleteProperty..prop"></a>
-
-### deleteProperty~prop : [<code>Property</code>](#Property)
-
-
-* * *
-
-<a name="deleteProperty..propertyString"></a>
-
-### deleteProperty~propertyString : <code>String</code>
-
-
-* * *
-
-<a name="deleteProperty..propertyUUID"></a>
-
-### deleteProperty~propertyUUID : <code>UUID</code>
 
 
 * * *
