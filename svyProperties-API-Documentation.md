@@ -374,20 +374,24 @@ Returns the property with the given key and type for the user set via <code>setU
 
 **Returns**: [<code>Property</code>](#Property) - the property found or null if not found  
 
-**Example&lt;pre&gt;**: function onShow(firstShow, event) {
-	var propertyKey = application.getSolutionName() + "-" + controller.getName() + "-" + elements.table.getName();
-	var columnState = scopes.svyProperties.getUserProperty(propertyKey, 'table-state');
-	
-	// restore the ng-grid state 
-	if (columnState) elements.table.restoreColumnState(columnState.getPropertyValue());
-}
-</pre>  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | propertyKey | <code>String</code> | the identifier for the property |
 | propertyType | <code>String</code> | the type of property (typically an enum value) |
 
+**Example**  
+```js
+<pre>
+function onShow(firstShow, event) {
+	var propertyKey = application.getSolutionName() + "-" + controller.getName() + "-" + elements.table.getName();
+	var columnState = scopes.svyProperties.getUserProperty(propertyKey, 'table-state');
+	
+	// restore the ng-grid state 
+	if (columnState) elements.table.restoreColumnState(columnState.getPropertyValue());
+}
+</pre>
+```
 
 * * *
 
@@ -398,20 +402,24 @@ Returns the value of the property with the given key and type for the user set v
 
 **Returns**: <code>String</code> - the value of the property found or null if not found  
 
-**Example&lt;pre&gt;**: function onShow(firstShow, event) {
-	var propertyKey = application.getSolutionName() + "-" + controller.getName() + "-" + elements.table.getName();
-	var columnState = scopes.svyProperties.getUserPropertyValue(propertyKey, 'table-state');
-	
-	// restore the ng-grid state 
-	if (columnState) elements.table.restoreColumnState(columnState);
-}
-</pre>  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | propertyKey | <code>String</code> | the identifier for the property |
 | propertyType | <code>String</code> | the type of property (typically an enum value) |
 
+**Example**  
+```js
+<pre>
+function onShow(firstShow, event) {
+	var propertyKey = application.getSolutionName() + "-" + controller.getName() + "-" + elements.table.getName();
+	var columnState = scopes.svyProperties.getUserPropertyValue(propertyKey, 'table-state');
+	
+	// restore the ng-grid state 
+	if (columnState) elements.table.restoreColumnState(columnState);
+}
+</pre>
+```
 
 * * *
 
@@ -511,12 +519,6 @@ function onSolutionOpen(arg, queryParams) {
 Sets the given value to the user property with the given key and type or creates a new property if not found
 
 
-**Example&lt;pre&gt;**: //persist the state of the NG Grid as user property  
-function onColumnStateChanged(columnState) {
-	 var propertyNameSpace = application.getSolutionName() + "-" + controller.getName() + "." + elements.table.getName();	
-	 scopes.svyProperties.setUserProperty(propertyNameSpace, 'table-state', columnState);
-}
-</pre>  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -524,6 +526,16 @@ function onColumnStateChanged(columnState) {
 | propertyType | <code>String</code> | the type of property (typically an enum value) |
 | value | <code>String</code> | the string value of the property |
 
+**Example**  
+```js
+<pre>
+//persist the state of the NG Grid as user property  
+function onColumnStateChanged(columnState) {
+	 var propertyNameSpace = application.getSolutionName() + "-" + controller.getName() + "." + elements.table.getName();	
+	 scopes.svyProperties.setUserProperty(propertyNameSpace, 'table-state', columnState);
+}
+</pre>
+```
 
 * * *
 
