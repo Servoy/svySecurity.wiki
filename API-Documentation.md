@@ -21,12 +21,25 @@
 ## Functions
 
 <dl>
-<dt><a href="#cloneTenant">cloneTenant(tenantToClone, name, makeSlave)</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
-<dd><p><i>(since v1.3.0)</i> Creates and returns a new tenant with the specified name as a clone of the given tenant.
+<dt><a href="#changeExternalDBTransactionSupportFlag">changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)</a></dt>
+<dd><p>Use this method to change the behavior of the svySecurity module with respect
+to DB transactions.</p>
+<p>If the flag is set to false (default) then when saving or deleting security-related records
+if an external DB transaction is detected the operation will fail.
+If the flag is set to true then when saving or deleting security-related records the
+module will start/commit a DB transaction only if an external DB transaction
+is not detected. On exceptions any DB transaction will be rolled back
+regardless if it is started internally or externally (exceptions will be propagated
+to the external transaction so callers will be able to react on them accordingly)</p>
+</dd>
+<dt><a href="#cloneTenant">cloneTenant(tenantToClone, name, [makeSlave])</a> ⇒ <code><a href="#Tenant">Tenant</a></code></dt>
+<dd><p>Creates and returns a new tenant with the specified name as a clone of the given tenant.
 The names of tenants must be unique in the system.
 The cloned tenant has the same roles and role permissions as the original.
 When makeSlave is true, the newly created clone will be a slave of the tenant to clone,
-inheriting all role / permission changes made to the master.</p>
+inheriting all role / permission changes made to the master.
+<br/>
+<b>WARNING</b>: Cannot call this function when logged in as an user.</p>
 </dd>
 <dt><a href="#consumeAccessToken">consumeAccessToken(token)</a> ⇒ <code><a href="#User">User</a></code></dt>
 <dd><p>Consumes a secure-access token and returns the user associated with the token if a valid match was found.
@@ -40,15 +53,18 @@ The names of tenants must be unique in the system.</p>
 </dd>
 <dt><a href="#deleteTenant">deleteTenant(tenant)</a> ⇒ <code>Boolean</code></dt>
 <dd><p>Immediately and permanently deletes the specified tenant and all records associated with it, including all users and roles.
-Tenant will not be deleted if it has users with active sessions.</p>
+Tenant will not be deleted if it has users with active sessions.
+<br/>
+If the deleted tenant is a Master tenant and is a slave of another master tenant, this operation will replace the master tenant of it&#39;s direct slaves with the master of the tenant that is deleted;
+If the delated tenant is a Master tenant and has no Master tenant, this operation will remove the master from all it&#39;s direct slaves.</p>
 </dd>
-<dt><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">Array.&lt;Session&gt;</a></code></dt>
+<dt><a href="#getActiveSessions">getActiveSessions()</a> ⇒ <code><a href="#Session">[ &#x27;Array&#x27; ].&lt;Session&gt;</a></code></dt>
 <dd><p>Gets all active sessions for the application.</p>
 </dd>
 <dt><a href="#getPermission">getPermission(name)</a> ⇒ <code><a href="#Permission">Permission</a></code></dt>
 <dd><p>Gets a permission by its unique permission name.</p>
 </dd>
-<dt><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">Array.&lt;Permission&gt;</a></code></dt>
+<dt><a href="#getPermissions">getPermissions()</a> ⇒ <code><a href="#Permission">[ &#x27;Array&#x27; ].&lt;Permission&gt;</a></code></dt>
 <dd><p>Gets all permissions available in this application.</p>
 </dd>
 <dt><a href="#getRole">getRole(roleName, [tenantName])</a> ⇒ <code><a href="#Role">Role</a></code></dt>
@@ -68,20 +84,20 @@ and inactive sessions (sessions from the past which have already been closed).</
 If tenant name is not specified then will return the tenant of the currently logged in user.
 If tenant name is not specified and no user is currently logged in then will return null.</p>
 </dd>
-<dt><a href="#getTenants">getTenants()</a> ⇒ <code><a href="#Tenant">Array.&lt;Tenant&gt;</a></code></dt>
+<dt><a href="#getTenants">getTenants()</a> ⇒ <code><a href="#Tenant">[ &#x27;Array&#x27; ].&lt;Tenant&gt;</a></code></dt>
 <dd><p>Gets all tenants in the system.</p>
 </dd>
 <dt><a href="#getUser">getUser([userName], [tenantName])</a> ⇒ <code><a href="#User">User</a></code></dt>
 <dd><p>Gets a user by the specified username and tenant name.
 If username is not specified will return the user currently logged in the application, if available.</p>
 </dd>
-<dt><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">Array.&lt;User&gt;</a></code></dt>
+<dt><a href="#getUsers">getUsers()</a> ⇒ <code><a href="#User">[ &#x27;Array&#x27; ].&lt;User&gt;</a></code></dt>
 <dd><p>Gets all users in the system.</p>
 </dd>
 <dt><a href="#getVersion">getVersion()</a> ⇒ <code>String</code></dt>
 <dd><p>Gets the version of this module</p>
 </dd>
-<dt><a href="#login">login(user)</a> ⇒ <code>Boolean</code></dt>
+<dt><a href="#login">login(user, [userUid], [permissionsToApply])</a> ⇒ <code>Boolean</code></dt>
 <dd><p>Logs in the specified user and initializes a new <a href="#Session">Session</a> for it.
 The login request will not be successful if the user account or the parent <a href="#User+getTenant">tenant</a> account <a href="#User+isLocked">is locked</a> and the lock has not <a href="#User+getLockExpiration">expired</a> yet.
 The login request will not be successful also if no <a href="#User+getPermissions">permissions</a> have been granted to the specified user.
@@ -90,6 +106,13 @@ This method internally calls the standard Servoy security.login().</p>
 <dt><a href="#logout">logout()</a></dt>
 <dd><p>Logs the current user out of the application and closes the associated <a href="#Session">Session</a>.
 This method internally calls security.logout() to end the Servoy client session.</p>
+</dd>
+<dt><a href="#syncPermissions">syncPermissions([forcePermissionRemoval])</a></dt>
+<dd><p>Utility to sync permission records to the internal, design-time Servoy Security Groups.
+This should be called on solution import or on startup
+This action will create new permission records.</p>
+<p>NOTE: This action will not delete permissions which have been removed from internal security.
+Design-time groups should never be renamed. They will be seen only as an ADD and will lose their tie to roles.</p>
 </dd>
 </dl>
 
@@ -104,8 +127,8 @@ Represents a security permission in the system. Mapped internally to a Servoy se
     * [.addRole(role)](#Permission+addRole) ⇒ [<code>Permission</code>](#Permission)
     * [.getDisplayName()](#Permission+getDisplayName) ⇒ <code>String</code>
     * [.getName()](#Permission+getName) ⇒ <code>String</code>
-    * [.getRoles()](#Permission+getRoles) ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
-    * [.getUsers()](#Permission+getUsers) ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+    * [.getRoles()](#Permission+getRoles) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role)
+    * [.getUsers()](#Permission+getUsers) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
     * [.hasRole(role)](#Permission+hasRole) ⇒ <code>Boolean</code>
     * [.removeRole(role)](#Permission+removeRole) ⇒ [<code>Permission</code>](#Permission)
     * [.setDisplayName([displayName])](#Permission+setDisplayName) ⇒ [<code>Permission</code>](#Permission)
@@ -119,8 +142,14 @@ Represents a security permission in the system. Mapped internally to a Servoy se
 ### permission.addRole(role) ⇒ [<code>Permission</code>](#Permission)
 Grants this permission to the specified role.
 The permission will be granted to all users that are members of the specified role.
+<br/>
+If the tenant of this permission is a master tenant, the role will also be added to the same permission for all the slaves of this permission tenant.
+<br/>
+You cannot grant permission to role of a master tenant when logged in as an user.
+You cannot grant permission to role of a slave tenant at anytime.
 
-**Returns**: [<code>Permission</code>](#Permission) - This permission for call-chaining support.  
+**Returns**: [<code>Permission</code>](#Permission) - This permission for call-chaining support.
+ Throws an exception when permission cannot be granted.  
 
 
 | Param | Type | Description |
@@ -154,20 +183,20 @@ The permission name is unique in the system and matches a Servoy security group 
 
 <a name="Permission+getRoles"></a>
 
-### permission.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
+### permission.getRoles() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role)
 Gets all the roles to which this permission is granted.
 
-**Returns**: [<code>Array.&lt;Role&gt;</code>](#Role) - An array with all roles to which this permission is granted or an empty array if the permission has not been granted to any role.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role) - An array with all roles to which this permission is granted or an empty array if the permission has not been granted to any role.  
 
 
 * * *
 
 <a name="Permission+getUsers"></a>
 
-### permission.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+### permission.getUsers() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
 Gets all users whom this permission is granted to via the users' role membership.
 
-**Returns**: [<code>Array.&lt;User&gt;</code>](#User) - An array with all users whom this permission is granted to or an empty array if no user has this permission.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User) - An array with all users whom this permission is granted to or an empty array if no user has this permission.  
 
 
 * * *
@@ -192,8 +221,14 @@ Checks if this permission is granted to the specified role.
 ### permission.removeRole(role) ⇒ [<code>Permission</code>](#Permission)
 Removes this permission from the specified role.
 The permission will no longer be granted to all users that are members of the specified role.
+<br/>
+If the tenant of this permission is a master tenant, the role will also be removed from the same permission for all the slaves of this permission tenant.
+<br/>
+You cannot remove permission from role of a master tenant when logged in as an user.
+You cannot remove permission from role of a slave tenant at anytime.
 
-**Returns**: [<code>Permission</code>](#Permission) - This permission for call-chaining support.  
+**Returns**: [<code>Permission</code>](#Permission) - This permission for call-chaining support.
+ Throws an exception when permission cannot be removed.  
 
 
 | Param | Type | Description |
@@ -230,7 +265,7 @@ Creating permission objects with the new operator is reserved for internal use o
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;permissions&gt;</code> | 
+| record | <code>[ &#x27;JSRecord&#x27; ].&lt;permissions&gt;</code> | 
 
 
 * * *
@@ -247,9 +282,9 @@ Security role which can have [user](#User) members and can be granted [permissio
     * [.addUser(user)](#Role+addUser) ⇒ [<code>Role</code>](#Role)
     * [.getDisplayName()](#Role+getDisplayName) ⇒ <code>String</code>
     * [.getName()](#Role+getName) ⇒ <code>String</code>
-    * [.getPermissions()](#Role+getPermissions) ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
+    * [.getPermissions()](#Role+getPermissions) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission)
     * [.getTenant()](#Role+getTenant) ⇒ [<code>Tenant</code>](#Tenant)
-    * [.getUsers()](#Role+getUsers) ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+    * [.getUsers()](#Role+getUsers) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
     * [.hasPermission(permission)](#Role+hasPermission) ⇒ <code>Boolean</code>
     * [.hasUser(user)](#Role+hasUser) ⇒ <code>Boolean</code>
     * [.removePermission(permission)](#Role+removePermission) ⇒ [<code>Role</code>](#Role)
@@ -264,14 +299,19 @@ Security role which can have [user](#User) members and can be granted [permissio
 
 ### role.addPermission(permission) ⇒ [<code>Role</code>](#Role)
 Grants the specified permission to this role.
-Any users that are members of this role will be granted the permission.
+Any users that are members of this role will be granted the permission.\
+<br/>
+If the tenant of this role is a master tenant, the permission will also be added to the same role in all slaves of this role tenant.
+<br/>
+You cannot grant permission to role of a master tenant when logged in as an user.
+You cannot grant permission to role of a slave tenant at anytime.
 
 **Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.  
 
 
 | Param | Type | Description |
 | --- | --- | --- |
-| permission | [<code>Permission</code>](#Permission) \| <code>String</code> | The permission object or name of permission to add. |
+| permission | [<code>Permission</code>](#Permission) \| <code>String</code> | The permission object or name of permission to add.\  Throws an exception when permission cannot be grant. |
 
 
 * * *
@@ -314,10 +354,10 @@ Gets the name of this role. The role name is unique to the associated tenant.
 
 <a name="Role+getPermissions"></a>
 
-### role.getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
+### role.getPermissions() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission)
 Gets all the permissions granted to this role.
 
-**Returns**: [<code>Array.&lt;Permission&gt;</code>](#Permission) - An array with all permissions granted to this role or an empty array if no permissions are granted.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission) - An array with all permissions granted to this role or an empty array if no permissions are granted.  
 
 
 * * *
@@ -334,10 +374,10 @@ Gets the tenant which this role belongs to.
 
 <a name="Role+getUsers"></a>
 
-### role.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+### role.getUsers() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
 Gets all the users who are members of this role.
 
-**Returns**: [<code>Array.&lt;User&gt;</code>](#User) - An array with all users who are members of this role or an empty array if the role has no members.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User) - An array with all users who are members of this role or an empty array if the role has no members.  
 
 
 * * *
@@ -377,8 +417,14 @@ Checks if the specified user is a member of this role.
 ### role.removePermission(permission) ⇒ [<code>Role</code>](#Role)
 Removes the specified permission from this role.
 The permission will no longer be granted to all users that are members of this role.
+<br/>
+If the tenant of this role is a master tenant, the permission will also be removed from the same role in all slaves of this role tenant.
+<br/>
+You cannot remove permission from role of a master tenant when logged in as an user.
+You cannot remove permission from role of a slave tenant at anytime.
 
-**Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.  
+**Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.
+ Throws an exception when permission cannot be removed.  
 
 
 | Param | Type | Description |
@@ -408,8 +454,14 @@ All permissions granted to this role will no longer be granted to the user.
 
 ### role.setDisplayName(displayName) ⇒ [<code>Role</code>](#Role)
 Sets the display name of this role.
+<br/>
+If the tenant of this role is a master tenant, the displayName will be set to the same role in all slaves of this role tenant.
+<br/>
+You cannot set the display name to role of a master tenant when logged in as an user.
+You cannot set the display name to role of a slave tenant at anytime.
 
-**Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.  
+**Returns**: [<code>Role</code>](#Role) - This role for call-chaining support.
+ throws an exception if the displayName cannot be changed  
 
 
 | Param | Type | Description |
@@ -429,7 +481,7 @@ Creating role objects with the new operator is reserved for internal use only.
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;roles&gt;</code> | 
+| record | <code>[ &#x27;JSRecord&#x27; ].&lt;roles&gt;</code> | 
 
 
 * * *
@@ -446,8 +498,8 @@ Security application session created by a [User](#User) which starts when the us
     * [.getEnd()](#Session+getEnd) ⇒ <code>Date</code>
     * [.getID()](#Session+getID) ⇒ <code>String</code>
     * [.getIPAddress()](#Session+getIPAddress) ⇒ <code>String</code>
-    * [.getLastActivity()](#Session+getLastActivity) ⇒ <code>Date</code>
     * [.getServoyClientID()](#Session+getServoyClientID) ⇒ <code>String</code>
+    * [.getSolutionName()](#Session+getSolutionName) ⇒ <code>String</code>
     * [.getStart()](#Session+getStart) ⇒ <code>Date</code>
     * [.getTenant()](#Session+getTenant) ⇒ [<code>Tenant</code>](#Tenant)
     * [.getTenantName()](#Session+getTenantName) ⇒ <code>String</code>
@@ -457,7 +509,6 @@ Security application session created by a [User](#User) which starts when the us
     * [.isAbandoned()](#Session+isAbandoned) ⇒ <code>Boolean</code>
     * [.isActive()](#Session+isActive) ⇒ <code>Boolean</code>
     * [.isTerminated()](#Session+isTerminated) ⇒ <code>Boolean</code>
-    * [.sendPing()](#Session+sendPing)
     * [new Session(record)](#new_Session_new)
 
 
@@ -483,7 +534,6 @@ The session end date/time is set by [logout](#logout).
 
 **Returns**: <code>Date</code> - The end date/time of this session.  
 
-**Note**: If a session is not properly close, one can compare the last client ping property (using [getLastActivity](#Session+getLastActivity)) to the start of the session to determine if the session is abandoned.  
 
 * * *
 
@@ -508,17 +558,6 @@ Gets the client IP address of the session.
 
 * * *
 
-<a name="Session+getLastActivity"></a>
-
-### session.getLastActivity() ⇒ <code>Date</code>
-Gets the most recent time of known session activity (last client ping).
-
-**Returns**: <code>Date</code> - The date/time of the last session activity (client ping).  
-
-**Note**: If a session is not properly closed, one can compare the last client ping property to the start of the session to determine if the session is abandoned.  
-
-* * *
-
 <a name="Session+getServoyClientID"></a>
 
 ### session.getServoyClientID() ⇒ <code>String</code>
@@ -527,6 +566,15 @@ Gets the Servoy Client ID associated with the session (as shown on the Servoy ap
 **Returns**: <code>String</code> - The Servoy Client ID associated with the session.  
 
 **Note**: Multiple user sessions can have the same Servoy Client ID if the client is not closed between different logins (for NG/Web clients this requires complete closing of the browser and not just a tab).  
+
+* * *
+
+<a name="Session+getSolutionName"></a>
+
+### session.getSolutionName() ⇒ <code>String</code>
+Gets the name of the Servoy solution that was accessed by this session
+
+
 
 * * *
 
@@ -627,15 +675,6 @@ Indicates if this session was terminated/closed using [logout](#logout) or close
 
 * * *
 
-<a name="Session+sendPing"></a>
-
-### session.sendPing()
-Records a client ping in the database. Internal-use only.
-
-
-
-* * *
-
 <a name="new_Session_new"></a>
 
 ### new Session(record)
@@ -648,7 +687,7 @@ Creating session objects with the new operator is reserved for internal use only
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;sessions&gt;</code> | 
+| record | <code>[ &#x27;JSRecord&#x27; ].&lt;sessions&gt;</code> | 
 
 
 * * *
@@ -666,17 +705,20 @@ Tenant account which is used to segregate all data. [Users](#User) and [Roles](#
     * [.createUser(userName, [password])](#Tenant+createUser) ⇒ [<code>User</code>](#User)
     * [.deleteRole(role)](#Tenant+deleteRole) ⇒ [<code>Tenant</code>](#Tenant)
     * [.deleteUser(user)](#Tenant+deleteUser) ⇒ <code>Boolean</code>
-    * [.getActiveSessions()](#Tenant+getActiveSessions) ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
+    * [.getActiveSessions()](#Tenant+getActiveSessions) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session)
     * [.getDisplayName()](#Tenant+getDisplayName) ⇒ <code>String</code>
     * [.getLockExpiration()](#Tenant+getLockExpiration) ⇒ <code>Date</code>
     * [.getLockReason()](#Tenant+getLockReason) ⇒ <code>String</code>
     * [.getName()](#Tenant+getName) ⇒ <code>String</code>
     * [.getRole(name)](#Tenant+getRole) ⇒ [<code>Role</code>](#Role)
-    * [.getRoles()](#Tenant+getRoles) ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
+    * [.getRoles()](#Tenant+getRoles) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role)
     * [.getSessionCount()](#Tenant+getSessionCount) ⇒ <code>Number</code>
+    * [.getSlaves()](#Tenant+getSlaves) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Tenant&gt;</code>](#Tenant)
     * [.getUser(userName)](#Tenant+getUser) ⇒ [<code>User</code>](#User)
-    * [.getUsers()](#Tenant+getUsers) ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+    * [.getUsers()](#Tenant+getUsers) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
     * [.isLocked()](#Tenant+isLocked) ⇒ <code>Boolean</code>
+    * [.isMasterTenant()](#Tenant+isMasterTenant) ⇒ <code>Boolean</code>
+    * [.isSlaveTenant()](#Tenant+isSlaveTenant) ⇒ <code>Boolean</code>
     * [.lock([reason], [duration])](#Tenant+lock) ⇒ [<code>Tenant</code>](#Tenant)
     * [.setDisplayName(displayName)](#Tenant+setDisplayName) ⇒ [<code>Tenant</code>](#Tenant)
     * [.unlock()](#Tenant+unlock) ⇒ [<code>Tenant</code>](#Tenant)
@@ -689,12 +731,13 @@ Tenant account which is used to segregate all data. [Users](#User) and [Roles](#
 
 ### tenant.createRole(name) ⇒ [<code>Role</code>](#Role)
 Creates a role associated with this tenant using the specified role name.
+<br/>
+If this is a Master Tenant the created role will be added to all slaves of this Tenant.
+<br/>
+Cannot create role for a master tenant when logged in as an user.
 
-**Returns**: [<code>Role</code>](#Role) - The role which was created.  
-**Throws**:
-
-- <code>String</code> If the role name is not unique to this tenant.
-
+**Returns**: [<code>Role</code>](#Role) - The role which was created.
+ If the role name is not unique to this tenant.  
 
 
 | Param | Type | Description |
@@ -707,34 +750,29 @@ Creates a role associated with this tenant using the specified role name.
 <a name="Tenant+createSlave"></a>
 
 ### tenant.createSlave(name) ⇒ [<code>Tenant</code>](#Tenant)
-<i>(since v1.3.0)</i> Creates a slave of this tenant with the given name.
+Creates a slave of this tenant with the given name.
 Modifications to roles and permissions of this tenant will be propagated to all of its slaves.
 
-**Returns**: [<code>Tenant</code>](#Tenant) - The Tenant which was created.  
-**Throws**:
+<br/>
+<b>WARNING</b>: Cannot call this function when logged in as an user.
 
-- <code>String</code> If the tenant name is not unique.
-
+**Returns**: [<code>Tenant</code>](#Tenant) - slave The slave that has been created  
 
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name | <code>String</code> | The name of the tenant. Must be unique and no longer than 50 characters. |
+| name | <code>String</code> | The name of the tenant. Must be unique and no longer than 50 characters.  Throws an exception if this function is called when logged in as an user. |
 
 
 * * *
-
 
 <a name="Tenant+createUser"></a>
 
 ### tenant.createUser(userName, [password]) ⇒ [<code>User</code>](#User)
 Creates a user with the specified user name.
 
-**Returns**: [<code>User</code>](#User) - The user which was created.  
-**Throws**:
-
-- <code>String</code> If the user name is not specified or is not unique.
-
+**Returns**: [<code>User</code>](#User) - The user which was created.
+ If the user name is not specified or is not unique.  
 
 **Note**: If password is not specified the user account will be created with a blank password.
 Use [setPassword](#User+setPassword) to set or change the user password.  
@@ -754,12 +792,18 @@ Deletes the specified role from this tenant.
 All associated permissions and grants to users are removed immediately.
 Users with active sessions will be affected, but design-time security (CRUD, UI) will not be affected until next log-in.
 
+<br/>
+If this is a Master Tenant the deleted role will be deleted also for all slaves of this Tenant.
+
+<br/>
+Cannot delete role of a master tenant when logged in as an user.
+
 **Returns**: [<code>Tenant</code>](#Tenant) - This tenant for call-chaining support.  
 
 
 | Param | Type | Description |
 | --- | --- | --- |
-| role | [<code>Role</code>](#Role) \| <code>String</code> | The role object or name of role to be deleted. The role must be associated with this tenant. |
+| role | [<code>Role</code>](#Role) \| <code>String</code> | The role object or name of role to be deleted. The role must be associated with this tenant.  throws an exception if the role cannot be deleted. |
 
 
 * * *
@@ -783,11 +827,11 @@ The user will not be deleted if it has active sessions.
 
 <a name="Tenant+getActiveSessions"></a>
 
-### tenant.getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
+### tenant.getActiveSessions() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session)
 Gets the active sessions for users associated with this tenant.
 This includes any sessions from any device and any location for users associated with this tenant.
 
-**Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array with all active sessions for users associated with this tenant or an empty array if the are no active sessions.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session) - An array with all active sessions for users associated with this tenant or an empty array if the are no active sessions.  
 
 **Note**: Any unterminated sessions are deemed to be active when they have not been idle for more than a set timeout period.  
 
@@ -853,10 +897,10 @@ Gets a role by name unique to this tenant.
 
 <a name="Tenant+getRoles"></a>
 
-### tenant.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
+### tenant.getRoles() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role)
 Gets the roles associated with this tenant.
 
-**Returns**: [<code>Array.&lt;Role&gt;</code>](#Role) - An array with the roles associated with this tenant or an empty array if the tenant has no roles.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role) - An array with the roles associated with this tenant or an empty array if the tenant has no roles.  
 
 
 * * *
@@ -869,6 +913,21 @@ This includes both active sessions (for users currently logged in the applicatio
 and inactive sessions (sessions from the past which have already been terminated).
 
 **Returns**: <code>Number</code> - The number of all sessions (active and inactive) for users associated with this tenant.  
+
+
+* * *
+
+<a name="Tenant+getSlaves"></a>
+
+### tenant.getSlaves() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Tenant&gt;</code>](#Tenant)
+Gets all slaves of this tenant
+When recursive is true, all slaves of this tenant's slaves are included
+<br/>
+<b>WARNING</b>: Cannot call this function when logged in as an user.
+
+ Throws an exception if this function is called when logged in as an user.
+
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Tenant&gt;</code>](#Tenant) - slaves Array of tenants that have this tenant as their master  
 
 
 * * *
@@ -890,10 +949,10 @@ Gets the user (associated with this tenant) specified by the username.
 
 <a name="Tenant+getUsers"></a>
 
-### tenant.getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+### tenant.getUsers() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
 Gets all users for this tenant.
 
-**Returns**: [<code>Array.&lt;User&gt;</code>](#User) - An array with all users associated with this tenant or an empty array if the tenant has no users.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User) - An array with all users associated with this tenant or an empty array if the tenant has no users.  
 
 
 * * *
@@ -904,6 +963,31 @@ Gets all users for this tenant.
 Indicates if the tenant account is locked using [lock](#Tenant+lock).
 
 **Returns**: <code>Boolean</code> - True if the tenant account is currently locked and the lock has not expired.  
+
+
+* * *
+
+<a name="Tenant+isMasterTenant"></a>
+
+### tenant.isMasterTenant() ⇒ <code>Boolean</code>
+Returns true if this Tenant is a master (template) tenant
+<br/>
+<b>WARNING</b>: When the user is already logged, can call this function only for the tenant of the logged user; 
+cannot call this function for other tenants when logged in as an user.
+
+**Returns**: <code>Boolean</code> - isMasterTenant Whether this tenant is a master to other tenants
+
+ Throws an exception when logged in as an user and called for another tenant than the tenant of the logged user.  
+
+
+* * *
+
+<a name="Tenant+isSlaveTenant"></a>
+
+### tenant.isSlaveTenant() ⇒ <code>Boolean</code>
+Returns true if this Tenant is a slave tenant
+
+**Returns**: <code>Boolean</code> - isMasterTenant Whether this tenant is a master to other tenants  
 
 
 * * *
@@ -962,7 +1046,7 @@ Use [createTenant](#createTenant) to create tenant objects. Creating tenant obje
 
 | Param | Type | Description |
 | --- | --- | --- |
-| record | <code>JSRecord.&lt;tenants&gt;</code> | The database record where the tenant account information is stored. |
+| record | <code>[ &#x27;JSRecord&#x27; ].&lt;tenants&gt;</code> | The database record where the tenant account information is stored. |
 
 
 * * *
@@ -978,12 +1062,13 @@ Application user account associated with a [Tenant](#Tenant). Security [Permissi
     * [.addRole(role)](#User+addRole) ⇒ [<code>User</code>](#User)
     * [.checkPassword(password)](#User+checkPassword) ⇒ <code>Boolean</code>
     * [.generateAccessToken([duration])](#User+generateAccessToken) ⇒ <code>String</code>
-    * [.getActiveSessions()](#User+getActiveSessions) ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
+    * [.getActiveSessions()](#User+getActiveSessions) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session)
     * [.getDisplayName()](#User+getDisplayName) ⇒ <code>String</code>
+    * [.getEmail()](#User+getEmail) ⇒ <code>String</code>
     * [.getLockExpiration()](#User+getLockExpiration) ⇒ <code>Date</code>
     * [.getLockReason()](#User+getLockReason) ⇒ <code>String</code>
-    * [.getPermissions()](#User+getPermissions) ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
-    * [.getRoles()](#User+getRoles) ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
+    * [.getPermissions()](#User+getPermissions) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission)
+    * [.getRoles()](#User+getRoles) ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role)
     * [.getSessionCount()](#User+getSessionCount) ⇒ <code>Number</code>
     * [.getTenant()](#User+getTenant) ⇒ [<code>Tenant</code>](#Tenant)
     * [.getUserName()](#User+getUserName) ⇒ <code>String</code>
@@ -993,6 +1078,7 @@ Application user account associated with a [Tenant](#Tenant). Security [Permissi
     * [.lock([reason], [duration])](#User+lock) ⇒ [<code>User</code>](#User)
     * [.removeRole(role)](#User+removeRole) ⇒ [<code>User</code>](#User)
     * [.setDisplayName(displayName)](#User+setDisplayName) ⇒ [<code>User</code>](#User)
+    * [.setEmail(email)](#User+setEmail) ⇒ [<code>User</code>](#User)
     * [.setPassword(password)](#User+setPassword) ⇒ [<code>User</code>](#User)
     * [.unlock()](#User+unlock) ⇒ [<code>User</code>](#User)
     * [new User(record)](#new_User_new)
@@ -1049,11 +1135,11 @@ The generated access token can be used with [consumeAccessToken](#consumeAccessT
 
 <a name="User+getActiveSessions"></a>
 
-### user.getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
+### user.getActiveSessions() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session)
 Gets the active sessions this user.
 This includes any sessions from any device and any location for this user.
 
-**Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array with all active sessions for this user or an empty array if the are no active sessions.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session) - An array with all active sessions for this user or an empty array if the are no active sessions.  
 
 **Note**: Any unterminated sessions are deemed to be active when they have not been idle for more than a set timeout period.  
 
@@ -1066,6 +1152,14 @@ Gets the display name of this user, i.e. "Jane Doe".
 The display name can be set using [setDisplayName](#User+setDisplayName).
 
 **Returns**: <code>String</code> - The display name of this user.  
+
+
+* * *
+
+<a name="User+getEmail"></a>
+
+### user.getEmail() ⇒ <code>String</code>
+**Returns**: <code>String</code> - The email of this user.  
 
 
 * * *
@@ -1093,24 +1187,24 @@ Gets the reason for the account lock created by [lock](#User+lock).
 
 <a name="User+getPermissions"></a>
 
-### user.getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
+### user.getPermissions() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission)
 Gets all the permissions granted to this user via its roles membership.
 Result will exclude duplicates.
 Permissions cannot be granted directly to the user.
 Use [addRole](#User+addRole) or [addUser](#Role+addUser) to make the user a member
 of specific roles and all role permissions will be granted to the user.
 
-**Returns**: [<code>Array.&lt;Permission&gt;</code>](#Permission) - An array with the permissions granted to this user or an empty array if the user has no permissions.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission) - An array with the permissions granted to this user or an empty array if the user has no permissions.  
 
 
 * * *
 
 <a name="User+getRoles"></a>
 
-### user.getRoles() ⇒ [<code>Array.&lt;Role&gt;</code>](#Role)
+### user.getRoles() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role)
 Gets all the roles that this user is member of.
 
-**Returns**: [<code>Array.&lt;Role&gt;</code>](#Role) - An array with all roles which this user is member of or an empty array if the user is not a member of any role.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Role&gt;</code>](#Role) - An array with all roles which this user is member of or an empty array if the user is not a member of any role.  
 
 
 * * *
@@ -1241,6 +1335,19 @@ Sets the display name of this user.
 
 * * *
 
+<a name="User+setEmail"></a>
+
+### user.setEmail(email) ⇒ [<code>User</code>](#User)
+**Returns**: [<code>User</code>](#User) - This user for call-chaining support.  
+
+
+| Param | Type |
+| --- | --- |
+| email | <code>String</code> | 
+
+
+* * *
+
 <a name="User+setPassword"></a>
 
 ### user.setPassword(password) ⇒ [<code>User</code>](#User)
@@ -1273,13 +1380,61 @@ Can be safely called even if the user account is not locked.
 <a name="new_User_new"></a>
 
 ### new User(record)
-Use [createUser](#Tenant+createUser) to create user objects. Creating user objects with the new operator is reserved for internal use only.
-
 
 
 | Param | Type |
 | --- | --- |
-| record | <code>JSRecord.&lt;users&gt;</code> | 
+| record | <code>[ &#x27;JSRecord&#x27; ].&lt;users&gt;</code> | 
+
+
+* * *
+
+<a name="changeExternalDBTransactionSupportFlag"></a>
+
+## changeExternalDBTransactionSupportFlag(mustSupportExternalTransactions)
+Use this method to change the behavior of the svySecurity module with respect
+to DB transactions.
+
+If the flag is set to false (default) then when saving or deleting security-related records
+if an external DB transaction is detected the operation will fail.
+If the flag is set to true then when saving or deleting security-related records the
+module will start/commit a DB transaction only if an external DB transaction
+is not detected. On exceptions any DB transaction will be rolled back
+regardless if it is started internally or externally (exceptions will be propagated
+to the external transaction so callers will be able to react on them accordingly)
+
+
+**Note**: If using external DB transactions then callers are responsible for refreshing
+the state of security-related objects upon transaction rollbacks which occur after
+successful calls to the svySecurity API.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| mustSupportExternalTransactions | <code>Boolean</code> | The value for the supportExternalDBTransaction flag to set. |
+
+
+* * *
+
+<a name="cloneTenant"></a>
+
+## cloneTenant(tenantToClone, name, [makeSlave]) ⇒ [<code>Tenant</code>](#Tenant)
+Creates and returns a new tenant with the specified name as a clone of the given tenant.
+The names of tenants must be unique in the system.
+The cloned tenant has the same roles and role permissions as the original.
+When makeSlave is true, the newly created clone will be a slave of the tenant to clone,
+inheriting all role / permission changes made to the master.
+<br/>
+<b>WARNING</b>: Cannot call this function when logged in as an user.
+
+**Returns**: [<code>Tenant</code>](#Tenant) - The cloned tenant that is created.
+ Throws an exception if this function is called when logged in as an user.  
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| tenantToClone | [<code>Tenant</code>](#Tenant) | The tenant to clone from |
+| name | <code>String</code> | The name of the tenant. Must be unique and no longer than 50 characters. |
+| [makeSlave] | <code>Boolean</code> | When true, the cloned tenant will be a slave of the tenant to clone (defaults to false). |
 
 
 * * *
@@ -1324,6 +1479,9 @@ The names of tenants must be unique in the system.
 ## deleteTenant(tenant) ⇒ <code>Boolean</code>
 Immediately and permanently deletes the specified tenant and all records associated with it, including all users and roles.
 Tenant will not be deleted if it has users with active sessions.
+<br/>
+If the deleted tenant is a Master tenant and is a slave of another master tenant, this operation will replace the master tenant of it's direct slaves with the master of the tenant that is deleted;
+If the delated tenant is a Master tenant and has no Master tenant, this operation will remove the master from all it's direct slaves.
 
 **Returns**: <code>Boolean</code> - False if tenant could not be deleted, most commonly because of active user sessions associated with the tenant.  
 
@@ -1338,10 +1496,10 @@ Tenant will not be deleted if it has users with active sessions.
 
 <a name="getActiveSessions"></a>
 
-## getActiveSessions() ⇒ [<code>Array.&lt;Session&gt;</code>](#Session)
+## getActiveSessions() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session)
 Gets all active sessions for the application.
 
-**Returns**: [<code>Array.&lt;Session&gt;</code>](#Session) - An array will all active sessions or an empty array if there are no active sessions.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Session&gt;</code>](#Session) - An array will all active sessions or an empty array if there are no active sessions.  
 
 **Note**: If users close the application without [logging out](#logout) then their sessions will remain active for a period of time.  
 
@@ -1364,10 +1522,10 @@ Gets a permission by its unique permission name.
 
 <a name="getPermissions"></a>
 
-## getPermissions() ⇒ [<code>Array.&lt;Permission&gt;</code>](#Permission)
+## getPermissions() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission)
 Gets all permissions available in this application.
 
-**Returns**: [<code>Array.&lt;Permission&gt;</code>](#Permission) - An array with all permissions or an empty array if no permissions are defined.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Permission&gt;</code>](#Permission) - An array with all permissions or an empty array if no permissions are defined.  
 
 
 * * *
@@ -1439,10 +1597,10 @@ var tenant = scopes.svySecurity.getTenant('tenantNameToGet');
 
 <a name="getTenants"></a>
 
-## getTenants() ⇒ [<code>Array.&lt;Tenant&gt;</code>](#Tenant)
+## getTenants() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;Tenant&gt;</code>](#Tenant)
 Gets all tenants in the system.
 
-**Returns**: [<code>Array.&lt;Tenant&gt;</code>](#Tenant) - An array with all tenants or an empty array if no tenants are defined.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;Tenant&gt;</code>](#Tenant) - An array with all tenants or an empty array if no tenants are defined.  
 
 
 * * *
@@ -1467,10 +1625,10 @@ If username is not specified will return the user currently logged in the applic
 
 <a name="getUsers"></a>
 
-## getUsers() ⇒ [<code>Array.&lt;User&gt;</code>](#User)
+## getUsers() ⇒ [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User)
 Gets all users in the system.
 
-**Returns**: [<code>Array.&lt;User&gt;</code>](#User) - An array with all users or an empty array if no users are defined.  
+**Returns**: [<code>[ &#x27;Array&#x27; ].&lt;User&gt;</code>](#User) - An array with all users or an empty array if no users are defined.  
 
 
 * * *
@@ -1487,7 +1645,7 @@ Gets the version of this module
 
 <a name="login"></a>
 
-## login(user) ⇒ <code>Boolean</code>
+## login(user, [userUid], [permissionsToApply]) ⇒ <code>Boolean</code>
 Logs in the specified user and initializes a new [Session](#Session) for it.
 The login request will not be successful if the user account or the parent [tenant](#User+getTenant) account [is locked](#User+isLocked) and the lock has not [expired](#User+getLockExpiration) yet.
 The login request will not be successful also if no [permissions](#User+getPermissions) have been granted to the specified user.
@@ -1500,6 +1658,8 @@ This method internally calls the standard Servoy security.login().
 | Param | Type | Description |
 | --- | --- | --- |
 | user | [<code>User</code>](#User) | The user to log in. |
+| [userUid] | <code>String</code> \| <code>UUID</code> | The uid to log the user in with (defaults to userName) |
+| [permissionsToApply] | <code>[ &#x27;Array&#x27; ].&lt;(String\|Permission)&gt;</code> | Optional permissions to assign to the user. Note that these permissions cannot be asked for using User.getPermissions() or User.hasPermission(). |
 
 
 * * *
@@ -1510,6 +1670,25 @@ This method internally calls the standard Servoy security.login().
 Logs the current user out of the application and closes the associated [Session](#Session).
 This method internally calls security.logout() to end the Servoy client session.
 
+
+
+* * *
+
+<a name="syncPermissions"></a>
+
+## syncPermissions([forcePermissionRemoval])
+Utility to sync permission records to the internal, design-time Servoy Security Groups.
+This should be called on solution import or on startup
+This action will create new permission records.
+
+NOTE: This action will not delete permissions which have been removed from internal security.
+Design-time groups should never be renamed. They will be seen only as an ADD and will lose their tie to roles.
+
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [forcePermissionRemoval] | <code>Boolean</code> | if true then permissions without a matching Servoy security group will be deleted regardless if they have been granted to any role or not; if false (default) then permissions without a matching Servoy security group will be deleted only if they have not been granted to any role |
 
 
 * * *
