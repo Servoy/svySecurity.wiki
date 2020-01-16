@@ -24,6 +24,8 @@ The **svySecurity** model is comprised of several classes which are organized in
 _(since v1.3.0)_
 Each tenant has it's own set of roles with associated permissions; different tenants can therefore have different set of roles granting different permissions.
 However is a common requirement for all tenants, or for a group of tenants, to share the same set of roles and associated permissions. In such scenario a __Master__ tenant can be linked to multiple __slave__ tenants; any change to the Master tenant's roles and associated permissions will be propagated to all it's slave tenants; the master and all it's slave tenants will therefore share the same set of roles and associated permissions. Note that a slave tenant should never modify independently it's roles and associated permissions, all changes should be done in the master tenant only.
+<br/>
+Learn more about [master and slave tenants](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console) in the dedicated wiki section.
 
 ### User Authentication
 The svySecurity module provides several options for user authentication:
