@@ -19,7 +19,7 @@ The svySecurityUX module provides out of the box intuitive templates (served as 
 
 Note that the provided templates (except for the login form) are relative to the logged tenant; therefore can be accessed only once the tenant's user has logged in. Will be up to you to define and implement access permissions to the tenant's administration templates within your solution.
 
-**READ CAREFULLY** if you are using a master-slave tenant setup you should not use these templates to administer the roles and their assigned permissions for master tenants. That's because any change will be applied only to the tenant of the logged user and will not be propagated to the slave tenants.
+**READ CAREFULLY** if you are using a [master-slave](https://github.com/Servoy/svySecurity/wiki/Master-and-Slave-tenants) tenant setup you should not use these templates to administer the roles and their assigned permissions for master tenants. That's because any change will be applied only to the tenant of the logged user and will not be propagated to the slave tenants.
 
 Below are listed the offered templates of the svySecurityUX module; each template is a Servoy's forms which can be used as-is within your own solution or can be customized by extending the template form or duplicate it. 
 Note once you extend or duplicate the form you will be responsible to update and maintain your own form adjusting it to possible changes of future releases.
