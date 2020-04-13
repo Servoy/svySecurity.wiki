@@ -47,3 +47,15 @@ Both options can be used independently or in combination to achieve the required
 
 ### Permissions in svySecurity and their relation to the classic Servoy security groups
 In order to support design-time security configurations the svySecurity "maps" the **permissions** to the classic Servoy **security groups**. This requires developers to create in Servoy Developer a classic security group for each permission which they want to have in the application. The security group names must **match exactly** the names of the permissions. In essence, the classic security groups are used only as permission placeholders so they can be available in the form and table editors in Servoy Developer and no further classic user and group assignments are needed neither in Servoy Developer nor in the Servoy Application Server Admin Page. The only exception to this is related to the svySecurity Security Management Console - it can be accessed only by Servoy Application Server administrators (classic Servoy security users which are members of the built-in classic Servoy security group Administrators).
+
+### Synchronizing Permissions & Auto-sync
+As mentioned above the permissions entries are mapped to the classic Servoy's security groups. While running the svySecurity in a developer environment the svySecurity will synchronize the permissions from the Servoy's security groups into the svySecurity permissions table at every user login. 
+
+As default behavior the svySecurity module with automatically synchronize the permissions from the Servoy's security groups at every login also in a deployed solution.
+Such default behavior is setup to facilitate your testing and your first deployment, however synchronizing permissions at every login can impact the perfomances of your solution.
+Is therefore recommended to use a postImportHook module running scopes.svySecurity.syncPermissions() to synchronize permissions at every new deployement instead and disable auto-sync for every login.
+Auto-sync can be disabled by setting the user property svy.security.auto-sync-permissions-when-deployed=false.
+
+The user property can be set in the user.properties setting of the admin-page or directly in the servoy.properties file used for the deployed instance.
+
+```user.svy.security.auto-sync-permissions-when-deployed=false```
