@@ -6,7 +6,7 @@
 
 #### [Security Management Console](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
 
-#### [Tenant replication](https://github.com/Servoy/svySecurity/wiki/Master-and-Slave-tenants)
+#### [Tenant replication](https://github.com/Servoy/svySecurity/wiki/Tenant-replication)
 
 #### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
 
