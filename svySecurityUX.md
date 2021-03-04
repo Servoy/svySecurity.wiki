@@ -92,8 +92,8 @@ Is recommended to use the [Servoy Theme](https://wiki.servoy.com/pages/viewpage.
 
 ### (Optional) Login Form
 
-* Create your own login form duplicating the **svyLoginUX** form
-* Set the newly created form as loginForm in the properties of your solution (make sure also the check mustAuthenticate is flagged)
+* It is recommended to create your own [Login Module ](https://wiki.servoy.com/display/DOCS/Implementing+Security).
+* Within that module, create your own form duplicating the **svyLoginUX** form. Make this the firstForm property of your login module.
 * (Optional) change the Servoy logo with your own logo in the newly created form by setting the image media of the _logo_ element (can select any image from the media folder of your solution).
 * (Optional) custom messages for login errors
 
