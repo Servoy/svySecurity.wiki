@@ -20,12 +20,12 @@ The **svySecurity** model is comprised of several classes which are organized in
 
 **Sessions** in svySecurity represent individual instances of access to the application by users. A new session is started every time when a user successfully signs into the application and ends when the user signs out. If the application is terminated unexpectedly (for example if the user closes the browser or turns off the computer without signing out of the application first) the user session will remain active for a period of time before being automatically deactivated. The sessions allow the application to provide detailed tracking information of who and when accessed the application, how long the application was used and from what location (IP address).
 
-### Master and Slave tenants
+### Master and sub-tenants
 _(since v1.3.0)_
 Each tenant has it's own set of roles with associated permissions; different tenants can therefore have different set of roles granting different permissions.
-However is a common requirement for all tenants, or for a group of tenants, to share the same set of roles and associated permissions. In such scenario a __Master__ tenant can be linked to multiple __slave__ tenants; any change to the Master tenant's roles and associated permissions will be propagated to all it's slave tenants; the master and all it's slave tenants will therefore share the same set of roles and associated permissions. Note that a slave tenant should never modify independently it's roles and associated permissions, all changes should be done in the master tenant only.
+However it is a common requirement for all tenants, or for a group of tenants, to share the same set of roles and associated permissions. In such scenario a __Master__ tenant can be linked to multiple __sub-tenants__; any change to the Master tenant's roles and associated permissions will be propagated to all it's sub-tenants; the master and all it's sub-tenants will therefore share the same set of roles and associated permissions. Note that a sub-tenant should never modify independently it's roles and associated permissions, all changes should be done in the master tenant only.
 <br/>
-Learn more about [master and slave tenants](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console) in the dedicated wiki section.
+Learn more about [master and sub-tenants](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console) in the dedicated wiki section.
 
 ### User Authentication
 The svySecurity module provides several options for user authentication:
