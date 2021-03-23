@@ -34,6 +34,16 @@ function onLoad(event) {
 ```
 
 ### 2. Log in with token
-Next you must set that your application will attempt to authenticate immediately using the `loginWithToken` method. The best place to do this is in the `onOpen` event of your login solution, or the `onLoad` event of your login form (It should be executed before calling `setTokenbasedAuth`.) This method will try to find a stored token and authenticate the user immediately, bypassing the conventional login. The method returns a `boolean`, `true` if successfully logged-in, `false` if no token was found, or if the token was expired or invalid for the current solution.
+Next you must set that your application will attempt to authenticate immediately using the `loginWithToken` method. The best place to do this is in the `onOpen` event of your login solution, or the `onLoad` event of your login form (It should be executed before calling `setTokenbasedAuth`.) 
+
+This method will try to find a stored token fir the given `namespace` and authenticate the user immediately, bypassing the conventional login. The method returns a `boolean`, `true` if successfully logged-in, `false` if no token was found, or if the token was expired or invalid for the current solution.
+
+**Example log-in**
+```
+function onSolutionOpen() {
+	// CHECK FOR TOKEN AND LOGIN
+	var success = scopes.svySecurity.loginWithToken('com.my-company.auth');
+}
+```
 
 
