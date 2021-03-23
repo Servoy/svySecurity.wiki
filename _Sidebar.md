@@ -2,6 +2,8 @@
 
 #### [Overview](https://github.com/Servoy/svySecurity/wiki/Overview)
 
+#### [Token based Authentication and SSO](https://github.com/Servoy/svySecurity/wiki/Overview)
+
 #### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
 
 #### [Getting Started](https://github.com/Servoy/svySecurity/wiki/Getting-Started)
