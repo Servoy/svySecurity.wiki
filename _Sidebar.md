@@ -2,13 +2,13 @@
 
 #### [Overview](https://github.com/Servoy/svySecurity/wiki/Overview)
 
-#### [Getting Started](https://github.com/Servoy/svySecurity/wiki/Getting-Started)
+#### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
 
-#### [Security Management Console](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
+#### [Getting Started](https://github.com/Servoy/svySecurity/wiki/Getting-Started)
 
 #### [Tenant replication](https://github.com/Servoy/svySecurity/wiki/Tenant-replication)
 
-#### [API Documentation](https://github.com/Servoy/svySecurity/wiki/API-Documentation)
+#### [Security Management Console](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console)
 
 ***
 
