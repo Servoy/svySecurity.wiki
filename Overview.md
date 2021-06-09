@@ -62,3 +62,18 @@ Auto-sync can be disabled by setting the user property svy.security.auto-sync-pe
 The user property can be set in the user.properties setting of the admin-page or directly in the servoy.properties file used for the deployed instance.
 
 ```user.svy.security.auto-sync-permissions-when-deployed=false```
+
+### *New Login User ID & Auto-Enter
+
+Available since v1.6.0
+
+The Servoy logged User UID may be used as *Auto-Enter* value to populate automatically columns of newly created records (see [AutoEnterDefinitions](https://wiki.servoy.com/display/DOCS/Auto-Enter+Definitions)).
+
+By default when using the svySecurity module, the User's *username* value fills the Auto-Enter value for the [Creation user UID](https://wiki.servoy.com/display/DOCS/Auto-Enter+Definitions#AutoEnterDefinitions-CreationUserUID) and [Modification user UID](https://wiki.servoy.com/display/DOCS/Auto-Enter+Definitions#AutoEnterDefinitions-ModificationUserUID).
+
+Since version 1.5.0 of svySecurity the User can be identified by an unique UUID. Optionally the user's *UUID* can be used instead of the User's *username* as Auto-Enter value. Such option can be enabled by setting the user property svy.security.login-with-user-id-as-user-uid=true.
+
+The user property can be set in the user.properties setting of the admin-page or directly in the servoy.properties file used for the deployed instance.
+
+```user.svy.security.login-with-user-id-as-user-uid=true```
+
