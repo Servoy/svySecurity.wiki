@@ -3,7 +3,7 @@ The **svySecurity** module is designed to provide a complete security-related fu
 * role-based permissions for easy yet powerful and flexible security configuration
 * no password/token access for "self administration" tasks like forgotten passwords or integration with outside applications like embedded links for accessing reports or other content without compromising the security of the application
 * detailed live and historical tracking of application access and usage duration
-* _**NEW**_ Remembered devices and Single Sign-On (SSO) using JSON Web Tokens (JWT) - Since v1.5.0
+* Remembered devices and Single Sign-On (SSO) using JSON Web Tokens (JWT) - Since v1.5.0
 
 ### The **svySecurity** model
 
@@ -63,7 +63,7 @@ The user property can be set in the user.properties setting of the admin-page or
 
 ```user.svy.security.auto-sync-permissions-when-deployed=false```
 
-### *New Login User ID & Auto-Enter
+### Login User ID & Auto-Enter
 
 Available since v1.6.0
 
@@ -77,3 +77,28 @@ The user property can be set in the user.properties setting of the admin-page or
 
 ```user.svy.security.login-with-user-id-as-user-uid=true```
 
+### *New Cache Permissions for enhanced perfomance
+
+Available since v2022.3.0
+
+The svySecurity module is now configured to cache user permissions upon login; doing so can considerably improve perfomance since will verify user permissions against the session cache. Please note that when using cached permissions the user won't acquire any newly assigned permission until next login.
+
+You can disable the permission cache by setting the user property svy.security.use-cache=false.
+The user property can be set in the user.properties setting of the admin-page or directly in the servoy.properties file used for the deployed instance.
+
+```user.svy.security.use-cache=false```
+
+However is highly recommended to keep this option enabled if your solution has a large number of permissions.
+
+
+### *New Create Sample Data
+
+Available since v2022.3.0
+
+To facilitate access to the svySecurity module, upon launch the svySecurity module creates sample data ( sample Tenant with sample User & Role ) when there are no Tenants.
+When deploying your solution on a live environment, likely you don't want to have sample data created for you.
+
+You can opt out this behavior by setting the user property svy.security.create-sample-data=false.
+The user property can be set in the user.properties setting of the admin-page or directly in the servoy.properties file used for the deployed instance.
+
+```user.svy.security.create-sample-data=false```
