@@ -26,7 +26,7 @@ _(since v1.3.0)_
 Each tenant has it's own set of roles with associated permissions; different tenants can therefore have different set of roles granting different permissions.
 However it is a common requirement for all tenants, or for a group of tenants, to share the same set of roles and associated permissions. In such scenario a __Master__ tenant can be linked to multiple __sub-tenants__; any change to the Master tenant's roles and associated permissions will be propagated to all it's sub-tenants; the master and all it's sub-tenants will therefore share the same set of roles and associated permissions. Note that a sub-tenant should never modify independently it's roles and associated permissions, all changes should be done in the master tenant only.
 <br/>
-Learn more about [master and sub-tenants](https://github.com/Servoy/svySecurity/wiki/Security-Management-Console) in the dedicated wiki section.
+Learn more about [master and sub-tenants](https://github.com/Servoy/svySecurity/wiki/Tenant-replication) in the dedicated wiki section.
 
 ### User Authentication
 The svySecurity module provides several options for user authentication:
@@ -39,7 +39,7 @@ SvySecurity allows developers to enable Token-Based Authentication Mode, which a
 To help developers with the common user-authentication tasks the svySecurity includes a base login form which provides all the necessary functionality. Developers only need to extend it and provide the UI to get a fully functional login page. The provided example solution **svySecurityExample** has a reference implementation of such a login page with user/password authentication and resetting forgotten password functionality.
 
 ### Security Administration
-The API of the svySecurity module provides all the necessary features for implementing robust security management and administration - from creating tenants and users to configuring permissions and user-role membership. The provided example solution **svySecurityExample** includes samples with reference implementation of most security administration tasks. In addition, the svySecurity includes a ready-to-use [**Security Management Console**](Security-Management-Console) which provides out of the box options for managing tenant and user accounts, security configuration, usage statistics and more.
+The API of the svySecurity module provides all the necessary features for implementing robust security management and administration - from creating tenants and users to configuring permissions and user-role membership. The svySecurity includes a ready-to-use [**Security Management Console**](Security-Management-Console) which provides out of the box options for managing tenant and user accounts, security configuration, usage statistics and more.
 
 ### Securing Your Application
 One of the main goals of the svySecurity module is to help developers secure their applications. With the svySecurity module developers can quickly and easily add to their applications robust security features. This can be achieved using the following options:
