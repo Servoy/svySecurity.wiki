@@ -14,6 +14,7 @@ function onLoad(event) {
 	
 	// INITIALIZE AUTH TOKENS WITH MY COMPANY NAMESPACE
 	// TOKENS WILL BE VALID UNTIL LOG OUT IS CALLED
+        // THE FOLLOWING SHOULD BE EXECUTED AFTER CREDENTIALS ARE VALIDATED
 	scopes.svySecurity.setTokenBasedAuthentication('com.my-company.auth');
 }
 ```
